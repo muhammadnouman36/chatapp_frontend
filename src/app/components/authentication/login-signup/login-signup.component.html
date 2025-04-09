@@ -1,0 +1,238 @@
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.4)" size="medium" color="var(--richBlack)" type="ball-fussion"
+  [fullScreen]="true">
+  <p style="color: var(--richBlack)"> Loading... </p>
+</ngx-spinner>
+<div id="container" class="container" [ngClass]="{ 'sign-in': isSignIn, 'sign-up': !isSignIn }">
+  <!-- FORM SECTION -->
+  <div class="row card-row">
+    <!-- SIGN UP -->
+    <div class="col align-items-center flex-col sign-up">
+      <div class="form-wrapper align-items-center">
+        <div class="form sign-up">
+
+          <h2 class="sign-heading">Sign Up</h2>
+          <form [formGroup]="sign_up_form">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="input-group su-input">
+                  <input type="text" placeholder="First Name" formControlName="first_name">
+                  @if(sign_up_form.get('first_name')?.hasError('required') &&
+                  sign_up_form.get('first_name')?.touched){
+                  <div class="error-message">First Name is Required</div>
+                  }
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="input-group su-input">
+                  <input class="input-type" type="text" placeholder="Last Name" formControlName="last_name">
+                  @if(sign_up_form.get('last_name')?.hasError('required') &&
+                  sign_up_form.get('last_name')?.touched){
+                  <div class="error-message">Last Name is Required</div>
+                  }
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="input-group su-input">
+                  <input class="input-type" type="text" placeholder="Username" formControlName="user_name">
+                  @if(sign_up_form.get('user_name')?.hasError('required') &&
+                  sign_up_form.get('user_name')?.touched){
+                  <div class="error-message">User Name is Required</div>
+                  }
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="input-group su-input">
+                  <input class="input-type" type="email" placeholder="Email" formControlName="sign_up_email">
+                  @if(sign_up_form.get('sign_up_email')?.hasError('required') &&
+                  sign_up_form.get('sign_up_email')?.touched){
+                  <div class="error-message">Email is Required</div>
+                  }
+                  @else if(sign_up_form.get('sign_up_email')?.hasError('pattern') &&
+                  sign_up_form.get('sign_up_email')?.touched){
+                  <div class="error-message">Invalid Email Format</div>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="input-group su-input">
+                  <div>
+                  </div>
+                  <input class="input-type" type="text" placeholder="Password" formControlName="sign_up_password"
+                    [type]="signUpPassword" #pwd>
+                  <img class="eye-img"
+                    [src]="signUpPassword === 'password' ? 'icons/png/eye-close.png' : 'icons/png/eye-open.webp'"
+                    alt="Toggle Password" (click)="showAndHidePassword('signUpPassword')">
+                  @if(sign_up_form.get('sign_up_password')?.hasError('required') &&
+                  sign_up_form.get('sign_up_password')?.touched){
+                  <div class="error-message">Password is Required</div>
+                  }
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="input-group su-input">
+                  <input class="input-type" placeholder="Confirm Password" [type]="signUpConfirmPassword"
+                    formControlName="confirm_password" #cpsw (keyup)='checkPasswords(pwd.value, cpsw.value)'>
+
+                  <img class="eye-img"
+                    [src]="signUpConfirmPassword === 'password' ? 'icons/png/eye-close.png' : 'icons/png/eye-open.webp'"
+                    alt="Toggle Password" (click)="showAndHidePassword('signUpConfirmPassword')">
+                  @if(sign_up_form.get('confirm_password')?.hasError('required') &&
+                  sign_up_form.get('confirm_password')?.touched){
+                  <div class="error-message">Confirm Password is Required</div>
+                  }
+                  <div class="inValidPassWord error-message"
+                    *ngIf='!passwordsMatching && cpsw.value && isConfirmPasswordDirty'>
+                    Passwords did not match
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="password-error-message">
+              @if(!(passMinlength && passUpperCase && passLowerCase && passNumber &&
+              passSpecialChar) && sign_up_form.get("sign_up_password")?.value?.length > 0){
+              <div class="passwordErrorMessages">
+                <div class="message" [ngClass]="passMinlength? 'validPassword' : 'inValidPassWord' ">
+                  <i [ngClass]="passMinlength? 'fa fa-check-circle' : 'fa fa-times-circle' "></i>
+                  At least 8 characters long.
+                </div>
+
+                <div class="message" [ngClass]="passUpperCase? 'validPassword' : 'inValidPassWord' ">
+                  <i [ngClass]="passUpperCase? 'fa fa-check-circle' : 'fa fa-times-circle' "></i>
+                  At least one uppercase letter.
+                </div>
+                <div class="message" [ngClass]="passLowerCase? 'validPassword' : 'inValidPassWord' ">
+                  <i [ngClass]="passLowerCase? 'fa fa-check-circle' : 'fa fa-times-circle' "></i>
+                  At least one lowercase letter.
+                </div>
+                <div class="message" [ngClass]="passNumber? 'validPassword' : 'inValidPassWord' ">
+                  <i [ngClass]="passNumber? 'fa fa-check-circle' : 'fa fa-times-circle' "></i>
+                  At least one number
+                </div>
+                <div class="message" [ngClass]="passSpecialChar? 'validPassword' : 'inValidPassWord' ">
+                  <i [ngClass]="passSpecialChar? 'fa fa-check-circle' : 'fa fa-times-circle' "></i>
+                  At least one special character (&#64;,%,$,#, etc.)
+                </div>
+              </div>
+              }
+            </div>
+
+          </form>
+
+          <button (click)="signUpUser()">Sign up</button>
+          <p>
+            <span>Already have an account?</span>
+            <b (click)="toggle()" class="pointer">Sign in here</b>
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- END SIGN UP -->
+
+    <!-- SIGN IN -->
+    <div class="col align-items-center flex-col sign-in">
+      <div class="form-wrapper align-items-center">
+        @if(!isForgetPage){
+        <div class="form sign-in">
+
+          <h2 class="sign-heading">Sign In</h2>
+          <form [formGroup]="sign_in_form">
+            <div class="input-group">
+              <!-- <i class="fa-solid fa-user"></i> -->
+              <input type="text" placeholder="Username" formControlName="sign_in_email">
+              @if(sign_in_form.get('sign_in_email')?.hasError('required') &&
+              sign_in_form.get('sign_in_email')?.touched){
+              <div class="error-message">Email or Username is Required</div>
+              }
+            </div>
+
+            <div class="input-group">
+
+              <input type="password" placeholder="Password" formControlName="sign_in_password" [type]="inputType">
+              @if(sign_in_form.get('sign_in_password')?.hasError('required') &&
+              sign_in_form.get('sign_in_password')?.touched){
+              <div class="error-message">Password is Required</div>
+              }
+              <img class="eye-img"
+                [src]="inputType === 'password' ? 'icons/png/eye-close.png' : 'icons/png/eye-open.webp'"
+                alt="Toggle Password" (click)="showAndHidePassword('password')">
+            </div>
+            <div class="remember-me">
+              <label>
+                <input class="checkbox_animated color-4" type="checkbox" formControlName="rememberMe"><span>
+                  Remember Me</span>
+              </label>
+            </div>
+          </form>
+
+
+          <button (click)="signInUser()">Sign in</button>
+          <button class="google-btn" (click)="continueWithGoogle()">
+            <img src="icons/png/google.webp" alt="Google Logo" class="google-icon">
+            Continue with Google
+          </button>
+          <p (click)="openForgetPage()"><b>Forgot password?</b></p>
+          <p>
+            <span>Don't have an account?</span>
+            <b (click)="toggle()" class="pointer">Sign up here</b>
+          </p>
+        </div>
+        }@else {
+          <div class="form sign-in">
+
+            <h2 class="sign-heading">Forget Password</h2>
+            <form [formGroup]="forget_form">
+              <div class="input-group su-input">
+                <input class="input-type" type="email" placeholder="Email" formControlName="forget_email">
+                @if(forget_form.get('forget_email')?.hasError('required') &&
+                forget_form.get('forget_email')?.touched){
+                <div class="error-message">Email is Required</div>
+                }
+                @else if(forget_form.get('forget_email')?.hasError('pattern') &&
+                forget_form.get('forget_email')?.touched){
+                <div class="error-message">Invalid Email Format</div>
+                }
+              </div>
+            </form>
+  
+  
+            <button (click)="forgetPassword()">Continue</button>
+            <p>
+              <span>Don't have an account?</span>
+              <b (click)="toggle()" class="pointer">Sign up here</b>
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+    <!-- END SIGN IN -->
+  </div>
+
+  <!-- CONTENT SECTION -->
+  <div class="row content-row card-row">
+    <!-- SIGN IN CONTENT -->
+    <div class="col align-items-center flex-col sign-in-cont">
+      <div class="text sign-in">
+        <h2>Welcome Back!</h2>
+        <p>Sign in to continue your journey with us.</p>
+      </div>
+      <div class="img sign-in"></div>
+    </div>
+
+    <!-- SIGN UP CONTENT -->
+    <div class="col align-items-center flex-col">
+      <div class="img sign-up"></div>
+      <div class="text sign-up">
+        <h2>Join Us Today!</h2>
+        <p>Be part of our amazing community. Sign up now!</p>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,25 @@
+.mainContainer {
+    color: var(--white);
+    height: 100vh;
+}
+
+.navigators i,
+.handle i {
+    font-size: var(--iconSize);
+    cursor: pointer;
+}
+
+.navigators span,
+.logo span,
+.handle span {
+    font-size: var(--textSize);
+    cursor: pointer;
+}
+
+.logo i {
+    font-size: var(--logoSize);
+}
+
+.navigators{
+    cursor: pointer;
+}

@@ -1,0 +1,64 @@
+<div class="mainContainer">
+    <div class="userHeading d-flex justify-content-between">
+        <div class="user d-flex ">
+            <div class="image">
+                <img [src]="getImage(userDetails?.profileBase64,userDetails?.firstName)" alt="">
+            </div>
+            <div class="name">
+                <!-- Muhamamd Nouman -->
+                 {{userDetails?.firstName + " " + userDetails?.lastName}}
+            </div>
+        </div>
+        <div class="saharingIcons d-flex ">
+            <div class="vedioCall">
+                <i class="fa-solid fa-video"></i>
+            </div>
+            <div class="audioCall">
+                <i class="fa-solid fa-phone"></i>
+            </div>
+
+        </div>
+    </div>
+    <div class="chat">
+       
+    @for(message of messages;track message){
+        
+        <div class="messages1 d-flex">
+            <!-- [ngClass]="{'opponentMessage': message?.sender === 'user', 'myMessage': message?.sender === 'opponent'}" -->
+            <div class="myMessage"  >
+                {{ message?.message }}
+            </div>
+        </div>
+    }
+    </div>
+    <div class="textMessage">
+        <div class="searchbar">
+            <div class="searchbar-wrapper">
+                <div class="searchbar-left">
+                    <div class="search-icon-wrapper">
+                        <span class="search-icon searchbar-icon">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="searchbar-center">
+                    <div class="searchbar-input-spacer" (click)="sendMessage()"></div>
+
+                    <input type="text" class="searchbar-input" maxlength="2048" name="q" autocapitalize="off"
+                        autocomplete="off" title="Search" role="combobox" placeholder="Enter Message"
+                        [(ngModel)]="message" (keyup.enter)="sendMessage()" >
+                </div>
+
+                <div class="searchbar-right">
+                    @if(message === ''){
+                    <i class="fa-solid fa-microphone"></i>
+                    }
+                    @if(message !== ''){
+                    <i class="fa-solid fa-arrow-right"></i>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

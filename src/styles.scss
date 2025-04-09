@@ -1,1 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+    font-family: "Poppins", sans-serif;
+}
+
+
+:root {
+    --richBlack: #000814;
+    --white: #fff;
+    --oxfordBlue: #001D3D;
+    --yalaBlue: #003566;
+    --mikadaYellow: #FFC300;
+    --gold: #FFD60A;
+    --iconSize: 20px;
+    --textSize: 14px;
+    --logoSize: 2rem;
+    --boxShadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;
+}
+.error-message {
+    color: red;
+    text-align: left;
+    font-size: 0.8rem;
+    padding-left: 0.5rem;
+  }

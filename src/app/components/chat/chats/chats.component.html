@@ -1,0 +1,32 @@
+<div class="mainContainer">
+    <div class="searchBar">
+        <app-chats-search />
+    </div>
+    <div class="chatsConatiner">
+        @for(chat of AllChats;track AllChats){
+        <div class="chat d-flex">
+            <div class="userImage">
+                <img [src]="getImage(chat.profileImageUrl,chat.firstName)" alt="">
+            </div>
+            <div class="chatDetails">
+                <div class="username d-flex justify-content-between">
+                    <div class="name">
+                       <b> {{chat?.firstName +" " + chat?.lastName}}</b>
+                    </div>
+                    <div class="lastSeen">
+                        {{chat?.lastSeen}}
+                    </div>
+                </div>
+                <div class="recentMessage d-flex justify-content-between">
+                    <div class="message text-clamp">
+                       {{chat?.Latestmessage}}
+                    </div>
+                    <div class="newMessages">
+                       <span>{{chat?.newMessages}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    </div>
+</div>

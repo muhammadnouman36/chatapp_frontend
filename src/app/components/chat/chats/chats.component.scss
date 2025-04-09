@@ -1,0 +1,73 @@
+.searchBar {
+    margin: 10px;
+}
+
+.userImage img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+
+}
+
+.chat {
+
+    padding: 8px
+}
+
+.chat:hover {
+    background-color: #ccc;
+    border-radius: 10px;
+    transition: 0.3s all ease-in-out;
+}
+
+.chatDetails {
+    width: 100%;
+    padding: 5px;
+}
+
+.chatsConatiner {
+    height: calc(100vh - 85px);
+    overflow-y: scroll;
+    scrollbar-width: thin;
+
+}
+
+
+.newMessages span {
+    font-size: 12px;
+    color: white;
+    background-color: var(--mikadaYellow);
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center
+}
+
+.text-clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+}
+
+.chatsContainer::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chatsContainer::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+.chatsContainer::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chatsContainer {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+}
