@@ -124,6 +124,10 @@
           </form>
 
           <button (click)="signUpUser()">Sign up</button>
+          <button class="google-btn" (click)="continueWithGoogle()">
+            <img src="icons/png/google.webp" alt="Google Logo" class="google-icon">
+            Continue with Google
+          </button>
           <p>
             <span>Already have an account?</span>
             <b (click)="toggle()" class="pointer">Sign in here</b>
@@ -219,6 +223,7 @@
     <!-- SIGN IN CONTENT -->
     <div class="col align-items-center flex-col sign-in-cont">
       <div class="text sign-in">
+        <!-- <img src="logos/light-mode-logo-final.png" alt="Sign In Logo" class="logo" /> -->
         <h2>Welcome Back!</h2>
         <p>Sign in to continue your journey with us.</p>
       </div>

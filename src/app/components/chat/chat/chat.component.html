@@ -1,3 +1,4 @@
+<!-- @if(userDetails){ -->
 <div class="mainContainer">
     <div class="userHeading d-flex justify-content-between">
         <div class="user d-flex ">
@@ -6,7 +7,7 @@
             </div>
             <div class="name">
                 <!-- Muhamamd Nouman -->
-                 {{userDetails?.firstName + " " + userDetails?.lastName}}
+                {{userDetails?.firstName + " " + userDetails?.lastName}}
             </div>
         </div>
         <div class="saharingIcons d-flex ">
@@ -20,16 +21,32 @@
         </div>
     </div>
     <div class="chat">
-       
-    @for(message of messages;track message){
-        
-        <div class="messages1 d-flex">
-            <!-- [ngClass]="{'opponentMessage': message?.sender === 'user', 'myMessage': message?.sender === 'opponent'}" -->
-            <div class="myMessage"  >
-                {{ message?.message }}
+
+        @for(message of messages;track $index){
+
+        <div class="main-text-class d-flex"
+            [ngClass]="{'messages1': message?.userId != userId, 'messages2': message?.userId == userId}">
+
+            <div [ngClass]="{'opponentMessage': message?.userId != userId, 'myMessage': message?.userId == userId}">
+                @if(message?.userId != userId){
+                <div class="userDeatils">
+                    <div class="userName">
+                        {{message.userName}}
+                    </div>
+
+                </div>
+                }
+                <div class="main-message">
+                    <div class="user-message">
+                        {{ message?.message }}
+                    </div>
+                    <div class="date">
+                        {{message.timestamp | date:'shortTime'}}
+                    </div>
+                </div>
             </div>
         </div>
-    }
+        }
     </div>
     <div class="textMessage">
         <div class="searchbar">
@@ -47,7 +64,7 @@
 
                     <input type="text" class="searchbar-input" maxlength="2048" name="q" autocapitalize="off"
                         autocomplete="off" title="Search" role="combobox" placeholder="Enter Message"
-                        [(ngModel)]="message" (keyup.enter)="sendMessage()" >
+                        [(ngModel)]="message" (keyup.enter)="sendMessage()">
                 </div>
 
                 <div class="searchbar-right">
@@ -62,3 +79,4 @@
         </div>
     </div>
 </div>
+<!-- } -->

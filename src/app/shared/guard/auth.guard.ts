@@ -5,7 +5,7 @@ import { inject } from '@angular/core';
 export const authGuard: CanActivateFn = (route, state) => {
   const authService = inject(AuthService);
   const router = inject(Router);
-  if (!authService.hasValidToken()) {
+  if (!authService.getToken() || !authService.hasValidToken() ) {
     router.navigate(['/authentication']);
     return false;
   } else {

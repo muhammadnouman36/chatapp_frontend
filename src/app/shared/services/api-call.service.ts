@@ -13,7 +13,7 @@ export class ApiCallService {
 
 
   //local server
-   private baseRoute = 'https://localhost:7206/api/';
+   private baseRoute = 'http://localhost:7206/api/';
 
 
   private _authService = inject(AuthService);
