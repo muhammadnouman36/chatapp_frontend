@@ -67,12 +67,12 @@ export class ChatComponent {
 
   constructor(private _chatHUb: ChatHubService) {
     debugger
-    const token = this._auth.getToken();
-    if (token) {
-      this.userDetails = this._auth.getUserDetails();
-      this.userDetails= JSON.parse(this.userDetails);
-      this.userId = Number(this._auth.getUserId());
-    }
+    // const token = this._auth.getToken();
+    // if (token) {
+    //   this.userDetails = this._auth.getUserDetails();
+    //   this.userDetails= JSON.parse(this.userDetails);
+    //   this.userId = Number(this._auth.getUserId());
+    // }
   }
 
   ngOnInit(): void {
@@ -85,23 +85,21 @@ export class ChatComponent {
     });
 
 
-    // this._chatViewCOntrol.getCurentChat().subscribe((chat)=>{
-    //   debugger
-    //   this.userDetails = chat;
-    // })
+    this._chatViewCOntrol.getCurentChat().subscribe((chat)=>{
+      debugger
+      this.userDetails = chat;
+    })
   }
 
 
-  
-
-  // Send a message to the backend (which will be broadcasted to all connected clients)
   sendMessage(): void {
-    if (this.userId && this.message) {
+    if (this.message && this.userDetails) {
       const userName = this._auth.getUserFullName();
       const timestamp = new Date().toISOString();
 
-      this._chatHUb.sendMessage(this.userId, this.message,userName , timestamp);
-      this.message = '';  // Clear the input field after sending the message
+      // this._chatHUb.sendMessage(this.userId, this.message,userName , timestamp);
+      this._chatHUb.sendMessagetoFriend(this.userDetails.id,this.message);
+      this.message = '';  
     }
   }
 

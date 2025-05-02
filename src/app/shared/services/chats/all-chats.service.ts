@@ -27,7 +27,7 @@ export class AllChatsService {
   private AllChats() : any{
     debugger
     // this._spinner.show();
-    this._apiCall.GetCallWithoutToken('ChatConroller/Get-all-users')
+    this._apiCall.GetCallWithToken('ChatConroller/Get-friends')
     .subscribe((response: ApiResponse) =>
       {
       if (response.responseCode == 200) {
@@ -40,7 +40,7 @@ export class AllChatsService {
         // this._errorHandler.handleResponseError(response);
       }
     }, (error) => {
-      // this._errorHandler.handleHttpError(error as HttpErrorResponse);
+      this._errorHandler.handleHttpError(error as HttpErrorResponse);
     });
   }
 

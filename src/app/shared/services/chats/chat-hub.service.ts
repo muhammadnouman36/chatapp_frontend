@@ -44,6 +44,15 @@ export class ChatHubService {
       this.privateMessages.next({ sender, message });
     });
 
+    this.connection.on('ReceiveFriendMessage', (message: any) => {
+      debugger
+      console.log(`Message received: ${message.Content} from ${message.SenderId} at ${message.Timestamp}`);
+      
+      // Process and display the message (e.g., append to the message list)
+      this.messageSubject.next({message});
+    });
+
+
   }
 
   public startConnection(): void {
@@ -58,9 +67,18 @@ export class ChatHubService {
       .catch(err => console.error('Error sending message: ', err));
   }
 
-  sendPrivate(toUserId: number,userName :string, message: string) {
-    this.connection.invoke('SendPrivateMessage', toUserId, userName, message)
-      .catch(err => console.error('Error sending private message:', err));
+  public sendMessagetoFriend(receiverId: number, messageContent: string): void {
+    debugger
+    if (this.connection) {
+      this.connection.invoke('SendMessageToFriend', receiverId, messageContent)
+        .catch(err => console.error(err));
+    }
+  }
+
+  public receiveMessagetoFriend(callback: (message: any) => void): void {
+    if (this.connection) {
+      this.connection.on('ReceiveMessage', callback);
+    }
   }
   
   
