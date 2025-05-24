@@ -1,12 +1,17 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './shared/guard/auth.guard';
+import { HomeContentComponent } from './components/homePage/home-content/home-content.component';
 
 export const routes: Routes = [
     {
-        canActivate: [authGuard],
         path: "",
-        loadComponent: () => import('../app/components/chat/chat-preview/chat-preview.component').then(c => c.ChatPreviewComponent)
+        component: HomeContentComponent
     },
+    // {
+    //     canActivate: [authGuard],
+    //     path: "",
+    //     loadComponent: () => import('../app/components/chat/chat-preview/chat-preview.component').then(c => c.ChatPreviewComponent)
+    // },
     {
         path: "authentication",
         loadComponent: () => import('../app/components/authentication/login-signup/login-signup.component').then(a => a.LoginSignupComponent)
