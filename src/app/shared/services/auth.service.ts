@@ -47,9 +47,9 @@ export class AuthService {
     }
 
     getToken(): string | null {
-        if(this.isBrowser){
+        if (this.isBrowser) {
             return localStorage.getItem(this.TOKEN_KEY);
-        }else{
+        } else {
             return ""
         }
     }
@@ -143,13 +143,22 @@ export class AuthService {
     }
 
     getSavedCredentials() {
-        if(this.isBrowser){
-        const credentials = localStorage.getItem('credentials');
-        return credentials ? JSON.parse(credentials) : null;
+        if (this.isBrowser) {
+            const credentials = localStorage.getItem('credentials');
+            return credentials ? JSON.parse(credentials) : null;
         }
     }
 
     clearSavedCredentials() {
         localStorage.removeItem('credentials');
+    }
+
+    getUserFullName(): string {
+        const userDetailsString = localStorage.getItem('userDetails');
+        if (!userDetailsString) return '';
+        const userDetails = JSON.parse(userDetailsString);
+        const firstName = userDetails?.firstName || '';
+        const lastName = userDetails?.lastName || '';
+        return `${firstName} ${lastName}`.trim();
     }
 }

@@ -3,15 +3,15 @@
         <app-chats-search />
     </div>
     <div class="chatsConatiner">
-        @for(chat of AllChats;track AllChats){
-        <div class="chat d-flex">
+        @for(chat of AllChats;track chat.id){
+        <div class="chat d-flex" (click)="openChat(chat)">
             <div class="userImage">
                 <img [src]="getImage(chat.profileImageUrl,chat.firstName)" alt="">
             </div>
             <div class="chatDetails">
                 <div class="username d-flex justify-content-between">
                     <div class="name">
-                       <b> {{chat?.firstName +" " + chat?.lastName}}</b>
+                        <b> {{chat?.firstName +" " + chat?.lastName}}</b>
                     </div>
                     <div class="lastSeen">
                         {{chat?.lastSeen}}
@@ -19,14 +19,14 @@
                 </div>
                 <div class="recentMessage d-flex justify-content-between">
                     <div class="message text-clamp">
-                       {{chat?.Latestmessage}}
+                        {{chat?.Latestmessage}}
                     </div>
                     <div class="newMessages">
-                       <span>{{chat?.newMessages}}</span>
+                        <span>{{chat?.newMessages}}</span>
                     </div>
                 </div>
             </div>
         </div>
-    }
+        }
     </div>
 </div>

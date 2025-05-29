@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ChatHubService } from '../../../shared/services/chats/chat-hub.service';
 import { AuthService } from '../../../shared/services/auth.service';
+import { ChatViewControlService } from '../../../shared/services/chats/chat-view-control.service';
 
 
 @Component({
@@ -57,19 +58,21 @@ export class ChatComponent {
 
   userId: any;  // User ID of the sender (can be fetched from authentication)
   message: string = '';
-  messages: { userId: number, message: string }[] = [];
+  messages: { userId: number, userName: string, message: string, timestamp: string }[] = [];
   userDetails: any;
 
   private readonly _auth: AuthService = inject(AuthService);
+    private readonly _chatViewCOntrol: ChatViewControlService = inject(ChatViewControlService);
+  
 
   constructor(private _chatHUb: ChatHubService) {
     debugger
-    const token = this._auth.getToken();
-    if (token) {
-      this.userDetails = this._auth.getUserDetails();
-      this.userDetails= JSON.parse(this.userDetails);
-      this.userId = Number(this._auth.getUserId());
-    }
+    // const token = this._auth.getToken();
+    // if (token) {
+    //   this.userDetails = this._auth.getUserDetails();
+    //   this.userDetails= JSON.parse(this.userDetails);
+    //   this.userId = Number(this._auth.getUserId());
+    // }
   }
 
   ngOnInit(): void {
@@ -78,16 +81,29 @@ export class ChatComponent {
     this._chatHUb.startConnection();
     this._chatHUb.getMessages().subscribe(msg => {
       this.messages.push(msg);
+      console.log("get message ",msg)
     });
+
+
+    this._chatViewCOntrol.getCurentChat().subscribe((chat)=>{
+      debugger
+      this.userDetails = chat;
+    })
   }
 
-  // Send a message to the backend (which will be broadcasted to all connected clients)
+
   sendMessage(): void {
-    if (this.userId && this.message) {
-      this._chatHUb.sendMessage(this.userId, this.message);
-      this.message = '';  // Clear the input field after sending the message
+    if (this.message && this.userDetails) {
+      const userName = this._auth.getUserFullName();
+      const timestamp = new Date().toISOString();
+
+      // this._chatHUb.sendMessage(this.userId, this.message,userName , timestamp);
+      this._chatHUb.sendMessagetoFriend(this.userDetails.id,this.message);
+      this.message = '';  
     }
   }
+
+  
 
 
   getImage(img: string, name: any): string {

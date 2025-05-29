@@ -3,11 +3,9 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ApiCallService } from '../../../shared/services/api-call.service';
 import { AuthService } from '../../../shared/services/auth.service';
-import { CommonUtilsService } from '../../../shared/services/common-utils.service';
 import { ErrorHandlingService } from '../../../shared/services/error-handling.service';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiResponse } from '../../../shared/interface/api';
@@ -187,7 +185,23 @@ export class LoginSignupComponent implements OnInit {
         password: this.sign_up_form.get('sign_up_password')?.value
       };
 
-      this.authenticationService.SignUpUser(signUpPayload);
+      // this.authenticationService.SignUpUser(signUpPayload);
+      this._spinner.show();
+      this._apiService.PostCallWithoutToken(signUpPayload, 'UserAutentication/create-user').subscribe((res) => {
+        if (res.responseCode == 200) {
+          this._toaster.success(res.responseMessage);
+          this._spinner.hide();
+          this.isSignIn = true;
+        } else {
+          this._toaster.error(res.errorMessage);
+          this.errorHandlerService.handleResponseError(res);
+          this._spinner.hide();
+        }
+
+      }, (error) => {
+        this.errorHandlerService.handleHttpError(error as HttpErrorResponse);
+        this._spinner.hide();
+      });
     };
   }
 

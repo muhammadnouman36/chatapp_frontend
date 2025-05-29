@@ -26,15 +26,44 @@
     padding-right: 2rem;
     gap: 2rem
 }
+.main-text-class{
+    display: flex;
+}
 
+.date{
+    font-size: 0.7rem;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+   
+}
 .messages1 {
     justify-content: left !important;
 }
 
+.user-message{
+    font-size: 0.9rem;
+}
+.userName{
+    font-size: 0.8rem;
+    color: #ccc;
+}
+
 .myMessage {
-    background-color: var(--yalaBlue);
+    background-color: var(--yalaBlue);    
     padding: 0.25rem 1rem;
     border-radius: 1rem 1rem 1rem 1rem;
+    margin-block: 5px;
+    width: fit-content;
+    min-width: 13%;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    max-width: 60%;
+
+    .date{
+        margin-top: -5px;
+    }
 }
 
 .opponentMessage {
@@ -42,6 +71,22 @@
     border-radius: 1rem 1rem 1rem 1rem;
     background-color: var(--mikadaYellow);
     margin-block: 5px;
+    width: fit-content;
+    min-width: 20%;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    max-width: 60%;
+    .date{
+        margin-top: -20px;
+    }
+}
+
+.main-message{
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-direction: column;
 }
 
 .messages2 {
@@ -50,8 +95,24 @@
 }
 
 .chat {
-    height: 85vh;
-    padding: 0.5rem;
+    height: 83vh;
+    padding: 0.5rem 2rem;
+    overflow-y: scroll;
+    scrollbar-width: thin;           /* Firefox */
+    scrollbar-color: #d3d3d3 transparent;
+  
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+  
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  
+    &::-webkit-scrollbar-thumb {
+      background-color: #d3d3d3; 
+      border-radius: 10px;
+    }
 }
 
 
@@ -68,7 +129,7 @@
     border: 1px solid #dfe1e5;
     box-shadow: none;
     border-radius: 24px;
-    margin: 0 auto;
+    margin: 0.2rem 0.5rem;
     width: 95%;
 }
 

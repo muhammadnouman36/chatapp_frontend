@@ -44,7 +44,7 @@ export class LoginSignUpService {
       this._auth.saveToken(response.data.token);
       localStorage.setItem('userDetails', JSON.stringify(response.data));
       this._spinner.hide();
-      this.router.navigate([''])
+      this.router.navigate(['/'])
       if (isRemember) {
         this._auth.saveCredentials(signInPayload.mail, signInPayload.password);
       } else {
@@ -61,18 +61,7 @@ export class LoginSignUpService {
 
 
     public SignUpUser(signUpPayload : SignUpPayload){
-      this._apiCall.PostCallWithoutToken(signUpPayload, 'UserAutentication/create-user').subscribe((res) => {
-        if (res.responseCode == 200) {
-          this._toaster.success(res.responseMessage);
-          // this.isSignIn = true;
-        } else {
-          this._toaster.error(res.errorMessage);
-          this._errorHandler.handleResponseError(res);
-        }
-
-      }, (error) => {
-        this._errorHandler.handleHttpError(error as HttpErrorResponse);
-      });
+      
     }
 
 
