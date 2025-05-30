@@ -6,7 +6,7 @@
         @for(chat of AllChats;track chat.id){
         <div class="chat d-flex" (click)="openChat(chat)">
             <div class="userImage">
-                <img [src]="getImage(chat.profileImageUrl,chat.firstName)" alt="">
+                <img [src]="chat.profileImageUrl" alt="">
             </div>
             <div class="chatDetails">
                 <div class="username d-flex justify-content-between">
