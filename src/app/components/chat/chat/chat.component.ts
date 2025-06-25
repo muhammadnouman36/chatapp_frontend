@@ -1,9 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ChatHubService } from '../../../shared/services/chats/chat-hub.service';
 import { AuthService } from '../../../shared/services/auth.service';
 import { ChatViewControlService } from '../../../shared/services/chats/chat-view-control.service';
+import { randomUserDeatils } from '../../../shared/class/user.class';
+import { message } from '../../../shared/interface/chat.interface';
 
 
 @Component({
@@ -16,94 +18,48 @@ import { ChatViewControlService } from '../../../shared/services/chats/chat-view
   styleUrl: './chat.component.scss'
 })
 export class ChatComponent {
-  // ngOnInit(): void {
-  // this.getOppenetMessages();
-  // this.getMyMessages()
-  // }
-
-
-
-
-
-  // oppnentMessage: any[] = [];
-  // getOppenetMessages() {
-  // this.dummyData.Get('oppnentMessage').subscribe((output) => {
-  //   this.oppnentMessage = output;
-  //   console.log(this.oppnentMessage)
-  // })
-  // }
-  // newMessageContent = '';
-  // myMessage: any[] = [];
-  // getMyMessages() {
-  // this.dummyData.Get('messages').subscribe((output) => {
-  //   this.myMessage = output;
-  //   console.log(this.myMessage)
-  // })
-  // }
-  // sendMessage(): void {
-  // if (this.newMessageContent.trim()) {
-  //   const payload:any = {
-  //     sender: 'user',
-  //     content: this.newMessageContent,
-  //     // timestamp: new Date().toISOString()
-  //   };
-
-  //   this.dummyData.post(payload,'messages').subscribe(message => {
-  //     this.myMessage.push(message);
-  //     this.newMessageContent = '';
-  //   });
-  // }
-  // }
-
-
-  userId: any;  // User ID of the sender (can be fetched from authentication)
+  userId: any;
   message: string = '';
-  messages: { userId: number, userName: string, message: string, timestamp: string }[] = [];
-  userDetails: any;
+  messages: message[] = [];
+  timestamp = new Date().toISOString();
+
+  @Input() userDetails: randomUserDeatils = new randomUserDeatils;
+  @Input() isRandomChat: boolean = false;
 
   private readonly _auth: AuthService = inject(AuthService);
-    private readonly _chatViewCOntrol: ChatViewControlService = inject(ChatViewControlService);
-  
+  private readonly _chatViewCOntrol: ChatViewControlService = inject(ChatViewControlService);
+  private readonly _chatHub: ChatHubService = inject(ChatHubService);
 
-  constructor(private _chatHUb: ChatHubService) {
-    debugger
-    // const token = this._auth.getToken();
-    // if (token) {
-    //   this.userDetails = this._auth.getUserDetails();
-    //   this.userDetails= JSON.parse(this.userDetails);
-    //   this.userId = Number(this._auth.getUserId());
-    // }
+
+  constructor() {
   }
 
   ngOnInit(): void {
 
+    if (this.isRandomChat) {
+      this.userDetails = new randomUserDeatils;
+      this.loadRandomMessages();
+    } else {
+    }
 
-    this._chatHUb.startConnection();
-    this._chatHUb.getMessages().subscribe(msg => {
-      this.messages.push(msg);
-      console.log("get message ",msg)
-    });
+  }
 
 
-    this._chatViewCOntrol.getCurentChat().subscribe((chat)=>{
-      debugger
-      this.userDetails = chat;
-    })
+  chatConnection() {
   }
 
 
   sendMessage(): void {
-    if (this.message && this.userDetails) {
-      const userName = this._auth.getUserFullName();
-      const timestamp = new Date().toISOString();
+    if (this.message) {
+      if (this.isRandomChat) {
+        this.sendRandomMessage();
+      } else {
 
-      // this._chatHUb.sendMessage(this.userId, this.message,userName , timestamp);
-      this._chatHUb.sendMessagetoFriend(this.userDetails.id,this.message);
-      this.message = '';  
+      }
     }
   }
 
-  
+
 
 
   getImage(img: string, name: any): string {
@@ -111,4 +67,34 @@ export class ChatComponent {
       return img;
     return this._auth.generateFallbackImage(name);
   }
+
+
+
+  sendRandomMessage() {
+    this._chatHub.sendMessage(this.message);
+    const msg: message = {
+      userName: "random",
+      message: this.message,
+      timestamp: this.timestamp
+    }
+    this.messages.push(msg);
+    this.message = '';
+  }
+
+ 
+
+  loadRandomMessages() {
+    this._chatHub.randomMessage.asObservable().subscribe((message) => {
+      debugger
+      if (message != null) {
+        const msg: message = {
+          userName: "random",
+          message: message,
+          timestamp: this.timestamp
+        }
+        this.messages.push(msg);
+      }
+    })
+  }
+
 }

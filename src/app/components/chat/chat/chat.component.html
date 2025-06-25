@@ -3,11 +3,11 @@
     <div class="userHeading d-flex justify-content-between">
         <div class="user d-flex ">
             <div class="image">
-                <img [src]="getImage(userDetails?.profileBase64,userDetails?.firstName)" alt="">
+                <img [src]="getImage(userDetails.profileBase64,userDetails.firstName)" alt="">
             </div>
             <div class="name">
                 <!-- Muhamamd Nouman -->
-                {{userDetails?.firstName + " " + userDetails?.lastName}}
+                {{userDetails.firstName + " " + userDetails.lastName}}
             </div>
         </div>
         <div class="saharingIcons d-flex ">

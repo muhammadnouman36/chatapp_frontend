@@ -44,7 +44,7 @@ export class LoginSignUpService {
       this._auth.saveToken(response.data.token);
       localStorage.setItem('userDetails', JSON.stringify(response.data));
       this._spinner.hide();
-      this.router.navigate(['/'])
+      this.router.navigate(['/chat'])
       if (isRemember) {
         this._auth.saveCredentials(signInPayload.mail, signInPayload.password);
       } else {
