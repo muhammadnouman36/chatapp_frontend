@@ -1,27 +1,38 @@
 <ng-template #userNameModal>
-    <div class="modal-header">
-        <h5 class="modal-title">Choose Username</h5>
-    </div>
-    <div class="modal-body">
-        <form #usernameForm="ngForm" (ngSubmit)="submitUserName()">
-            <div class="mb-3">
-                <label for="username" class="form-label">Enter Username</label>
-                <input type="text" id="username" name="username" required minlength="3" [(ngModel)]="userName"
-                    class="form-control" />
-                @if(usernameForm.submitted && usernameForm.controls['username'].invalid){
-                <div class="text-danger mt-2">
-                    Username is required (min 3 chars).
+    <div class="modal-content p-4 rounded-4 shadow-lg">
+        <div class="d-flex justify-content-between align-items-center w-100">
+            <h5 class="modal-title fw-semibold text-primary-emphasis m-0">Choose a Username</h5>
+            @if(totalUserCounts){
+            <div class="text-end small text-secondary-emphasis">
+                <div>👥 Total: {{ totalUserCounts.totalConnectedUsers }}</div>
+                <div>🕐 Waiting: {{ totalUserCounts.waitingUsersCount }}</div>
+                <div>🔗 Paired: {{totalUserCounts.pairedUsersCount }}</div>
+            </div>
+            }
+        </div>
+
+        <div class="modal-body pt-2">
+            <form #usernameForm="ngForm" (ngSubmit)="submitUserName()" novalidate>
+                <div class="mb-4">
+                    <label for="username" class="form-label fw-medium">Username</label>
+                    <input type="text" id="username" name="username" required minlength="3" [(ngModel)]="userName"
+                        class="form-control form-control-lg rounded-3 shadow-sm field"
+                        placeholder="Enter a unique username" />
+                    @if (usernameForm.submitted && usernameForm.controls['username'].invalid) {
+                    <div class="text-danger mt-2 small">
+                        ⚠️ Username is required (min 3 characters).
+                    </div>
+                    }
                 </div>
-                }
-            </div>
-            <div class="modal-footer">
-                <button type="submit" [disabled]="usernameForm.invalid" class="btn btn-primary">
-                    Submit
-                </button>
-            </div>
-        </form>
+
+                <div class="modal-footer border-0 pt-0 d-flex justify-content-end">
+                    <app-button [buttonDetails]="submitButton"></app-button>
+                </div>
+            </form>
+        </div>
     </div>
 </ng-template>
+
 
 
 <div class="mainContainer d-flex">
@@ -29,6 +40,6 @@
         <app-side-navigation />
     </div>
     <div class="chatsPreview">
-        <app-chat [isRandomChat]="true"></app-chat>
+        <app-chat></app-chat>
     </div>
 </div>

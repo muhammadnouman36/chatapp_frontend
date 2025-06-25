@@ -1,6 +1,6 @@
 export interface message {
     userId?: number,
-    userName: string,
+    userName?: string,
     message: string,
     timestamp: string
 }

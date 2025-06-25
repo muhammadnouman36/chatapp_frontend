@@ -4,13 +4,16 @@ import { ChatComponent } from '../../chat/chat/chat.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule } from '@angular/forms';
 import { ChatHubService } from '../../../shared/services/chats/chat-hub.service';
+import { ButtonComponent } from '../../../shared/components/buttons/button/button.component';
+import { button } from '../../../shared/class/buttons.classes';
 
 @Component({
   selector: 'app-random-chat',
   imports: [
     SideNavigationComponent,
     ChatComponent,
-    FormsModule
+    FormsModule,
+    ButtonComponent
   ],
   templateUrl: './random-chat.component.html',
   styleUrl: './random-chat.component.scss'
@@ -19,8 +22,14 @@ export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
 
   @ViewChild('userNameModal') userNameModel!: TemplateRef<any>;
 
+  public submitButton: button = new button({
+    buttonText: 'Submit',
+    buttonIcon: 'fa-solid fa-arrow-right'
+  });
+  public totalUserCounts: any = null;
+
   private modal: NgbModal = inject(NgbModal);
-  private readonly _chatHub : ChatHubService = inject(ChatHubService);
+  private readonly _chatHub: ChatHubService = inject(ChatHubService);
 
 
   userName: string = '';
@@ -32,7 +41,8 @@ export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
   ngOnInit(): void {
-
+    this.startChatConnection();
+    this.getTotalUserCounts();
   }
 
   ngOnDestroy(): void {
@@ -53,6 +63,7 @@ export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
     }, 1000);
   }
 
+
   submitUserName() {
     if (this.userName.trim().length >= 3) {
       this.startChatConnection();
@@ -61,12 +72,20 @@ export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
 
-  
+
   startChatConnection() {
     this._chatHub.startConnection(this.userName);
   }
 
 
- 
+  getTotalUserCounts() {
+    this._chatHub.totalUserCounts.asObservable().subscribe((stats: any) => {
+      if (stats != null)
+        this.totalUserCounts = stats
+    })
+  }
+
+
+
 
 }

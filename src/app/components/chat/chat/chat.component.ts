@@ -1,4 +1,4 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ChatHubService } from '../../../shared/services/chats/chat-hub.service';
@@ -6,6 +6,8 @@ import { AuthService } from '../../../shared/services/auth.service';
 import { ChatViewControlService } from '../../../shared/services/chats/chat-view-control.service';
 import { randomUserDeatils } from '../../../shared/class/user.class';
 import { message } from '../../../shared/interface/chat.interface';
+import { UserService } from '../../../shared/services/user/user.service';
+import { UserRole } from '../../../shared/enums/user';
 
 
 @Component({
@@ -17,41 +19,59 @@ import { message } from '../../../shared/interface/chat.interface';
   templateUrl: './chat.component.html',
   styleUrl: './chat.component.scss'
 })
-export class ChatComponent {
-  userId: any;
+export class ChatComponent implements OnInit, OnDestroy {
+
+  userId: number = 0;
   message: string = '';
   messages: message[] = [];
   timestamp = new Date().toISOString();
+  userRole: string = UserRole.DEFAULT;
 
   @Input() userDetails: randomUserDeatils = new randomUserDeatils;
-  @Input() isRandomChat: boolean = false;
+
 
   private readonly _auth: AuthService = inject(AuthService);
   private readonly _chatViewCOntrol: ChatViewControlService = inject(ChatViewControlService);
   private readonly _chatHub: ChatHubService = inject(ChatHubService);
+  private readonly _userService: UserService = inject(UserService);
 
 
   constructor() {
   }
 
-  ngOnInit(): void {
 
-    if (this.isRandomChat) {
+  ngOnInit(): void {
+    this._userService.getRole().subscribe((role) => {
+      this.userRole = role;
+    });
+    
+
+
+    if (this.userRole == UserRole.DEFAULT) {
       this.userDetails = new randomUserDeatils;
       this.loadRandomMessages();
+      this.loadRandomPartnerName();
+      this.userId = 0;
     } else {
+      const id = this._auth.getUserId();
+      if (id) {
+        this.userId = id
+      }
     }
 
   }
 
-
-  chatConnection() {
+  ngOnDestroy(): void {
+    if (this.userRole == UserRole.DEFAULT) {
+      this.onRandomDestroy();
+    }
   }
+
 
 
   sendMessage(): void {
     if (this.message) {
-      if (this.isRandomChat) {
+      if (this.userRole == UserRole.DEFAULT) {
         this.sendRandomMessage();
       } else {
 
@@ -73,7 +93,7 @@ export class ChatComponent {
   sendRandomMessage() {
     this._chatHub.sendMessage(this.message);
     const msg: message = {
-      userName: "random",
+      userId: 0,
       message: this.message,
       timestamp: this.timestamp
     }
@@ -81,20 +101,32 @@ export class ChatComponent {
     this.message = '';
   }
 
- 
+
 
   loadRandomMessages() {
     this._chatHub.randomMessage.asObservable().subscribe((message) => {
-      debugger
       if (message != null) {
         const msg: message = {
-          userName: "random",
+          userId: 1,
           message: message,
           timestamp: this.timestamp
         }
         this.messages.push(msg);
       }
     })
+  }
+
+
+  loadRandomPartnerName(){
+    this._chatHub.randomPartnerName.asObservable().subscribe((name : string)=>{
+      this.userDetails.firstName = "";
+      if(name != '')
+      this.userDetails.lastName = `User(${name})`;
+    })
+  }
+
+  onRandomDestroy() {
+    this.messages = [];
   }
 
 }

@@ -11,12 +11,12 @@
             </div>
         </div>
         <div class="saharingIcons d-flex ">
-            <div class="vedioCall">
+            <!-- <div class="vedioCall">
                 <i class="fa-solid fa-video"></i>
             </div>
             <div class="audioCall">
                 <i class="fa-solid fa-phone"></i>
-            </div>
+            </div> -->
 
         </div>
     </div>
@@ -25,9 +25,9 @@
         @for(message of messages;track $index){
 
         <div class="main-text-class d-flex"
-            [ngClass]="{'messages1': message?.userId != userId, 'messages2': message?.userId == userId}">
+            [ngClass]="{'messages1': message?.userId != userId, 'messages2': message?.userId == userId || 0}">
 
-            <div [ngClass]="{'opponentMessage': message?.userId != userId, 'myMessage': message?.userId == userId}">
+            <div [ngClass]="{'opponentMessage': message?.userId != userId, 'myMessage': message?.userId == userId || 0}">
                 @if(message?.userId != userId){
                 <div class="userDeatils">
                     <div class="userName">

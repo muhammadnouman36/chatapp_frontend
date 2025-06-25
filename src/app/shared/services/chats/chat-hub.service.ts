@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, Subject } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
-import { AuthService } from '../auth.service';
+import { environment } from '../../../../environment/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -9,51 +9,48 @@ import { AuthService } from '../auth.service';
 export class ChatHubService {
   public hubConnection!: HubConnection;
   public randomMessage: BehaviorSubject<any> = new BehaviorSubject<any>(null);
+  public randomPartnerName: BehaviorSubject<string> = new BehaviorSubject<string>('Anonymous');
+  public totalUserCounts: BehaviorSubject<any> = new BehaviorSubject<any>(null);
 
 
-  private hubLink: string = "http://localhost:7206/ChatHub";
-  // private hubLink: string = "https://banamcode-chatapp-backend.up.railway.app/ChatHub";
-
+  private hubLink: string = environment.hubUrl;
 
   constructor(
-    private _auth: AuthService
   ) {
 
   }
 
   startConnection(username: string) {
-    this.createHubConnection();
-    this.registerEventHandlers();
-    this.startHub(username);
-  }
-
-  private createHubConnection() {
     this.hubConnection = new HubConnectionBuilder()
       .withUrl(this.hubLink)
       .build();
-  }
 
-  private startHub(username: string) {
     this.hubConnection
       .start()
       .then(() => {
         console.log('Connection started');
         this.hubConnection.invoke('RegisterUser', username);
       })
-      .catch(err => console.error('Hub start error:', err));
-  }
+      .catch(err => console.error(err));
 
-  private registerEventHandlers() {
     this.hubConnection.on('PartnerFound', (partnerName: string) => {
       console.log('Connected to:', partnerName);
+      this.randomPartnerName.next(partnerName)
+
     });
 
     this.hubConnection.on('ReceiveMessage', (message) => {
+      console.log("msg", message);
       this.randomMessage.next(message);
     });
 
     this.hubConnection.on('PartnerLeft', () => {
       console.log('Partner disconnected');
+      // Reset UI or show waiting screen
+    });
+
+    this.hubConnection.on('ConnectionStatsUpdated', (stats) => {
+      this.totalUserCounts.next(stats);
     });
   }
 
@@ -62,6 +59,14 @@ export class ChatHubService {
   sendMessage(message: string) {
     this.hubConnection.invoke('SendRandomMessage', message);
   }
+
+
+  getRandomUsersCounts() {
+    this.hubConnection.invoke('GetConnectionStats').then(stats => {
+      console.log('Stats:', stats);
+    });
+  }
+
 
   disconnect() {
     this.hubConnection.stop();
