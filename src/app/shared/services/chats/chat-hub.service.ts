@@ -52,6 +52,10 @@ export class ChatHubService {
     this.hubConnection.on('ConnectionStatsUpdated', (stats) => {
       this.totalUserCounts.next(stats);
     });
+
+    this.hubConnection.on('NoPartnerAvailable', () => {
+      alert('No partner available right now. Waiting for someone to join...');
+    });
   }
 
 
@@ -62,9 +66,13 @@ export class ChatHubService {
 
 
   getRandomUsersCounts() {
-    this.hubConnection.invoke('GetConnectionStats').then(stats => {
-      console.log('Stats:', stats);
-    });
+    // this.hubConnection.invoke('GetConnectionStats').then(stats => {
+    //   console.log('Stats:', stats);
+    // });
+  }
+
+  public skipPartner() {
+    this.hubConnection.invoke("SkipAndConnectNext").catch(err => console.error(err));
   }
 
 

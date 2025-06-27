@@ -31,12 +31,13 @@
 
 @media (max-width:850px) {
     .chatsPreview {
-        display: none;
-    }
-
-    .chatBar {
+        /* display: none; */
         width: 100%;
     }
+
+    /* .chatBar {
+        width: 100%;
+    } */
 }
 
 /* Chat Preiew CSS */

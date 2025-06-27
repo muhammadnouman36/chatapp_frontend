@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, ElementRef, inject, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ChatHubService } from '../../../shared/services/chats/chat-hub.service';
@@ -29,6 +29,8 @@ export class ChatComponent implements OnInit, OnDestroy {
 
   @Input() userDetails: randomUserDeatils = new randomUserDeatils;
 
+  @ViewChild('chatContainer') private chatContainer!: ElementRef;
+
 
   private readonly _auth: AuthService = inject(AuthService);
   private readonly _chatViewCOntrol: ChatViewControlService = inject(ChatViewControlService);
@@ -44,7 +46,7 @@ export class ChatComponent implements OnInit, OnDestroy {
     this._userService.getRole().subscribe((role) => {
       this.userRole = role;
     });
-    
+
 
 
     if (this.userRole == UserRole.DEFAULT) {
@@ -99,6 +101,7 @@ export class ChatComponent implements OnInit, OnDestroy {
     }
     this.messages.push(msg);
     this.message = '';
+    this.scrollToBottom();
   }
 
 
@@ -113,20 +116,42 @@ export class ChatComponent implements OnInit, OnDestroy {
         }
         this.messages.push(msg);
       }
+      this.scrollToBottom();
     })
   }
 
 
-  loadRandomPartnerName(){
-    this._chatHub.randomPartnerName.asObservable().subscribe((name : string)=>{
+  loadRandomPartnerName() {
+    this._chatHub.randomPartnerName.asObservable().subscribe((name: string) => {
       this.userDetails.firstName = "";
-      if(name != '')
-      this.userDetails.lastName = `User(${name})`;
+      if (name != '')
+        this.userDetails.lastName = `User(${name})`;
     })
   }
 
   onRandomDestroy() {
     this.messages = [];
+  }
+
+
+  scrollToBottom(): void {
+    try {
+      debugger
+      setTimeout(() => {
+        if (this.chatContainer) {
+          this.chatContainer.nativeElement.scroll({
+            top: this.chatContainer.nativeElement.scrollHeight,
+            behavior: 'smooth'
+          });
+        }
+      }, 100)
+    } catch (err) {
+      console.error('Scroll failed:', err);
+    }
+  }
+
+  skipPartner() {
+    this._chatHub.skipPartner();
   }
 
 }

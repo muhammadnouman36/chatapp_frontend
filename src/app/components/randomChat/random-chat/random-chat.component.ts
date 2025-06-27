@@ -41,12 +41,12 @@ export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
   ngOnInit(): void {
-    this.startChatConnection();
     this.getTotalUserCounts();
   }
 
   ngOnDestroy(): void {
     this.modal.dismissAll();
+    this.userName = '';
   }
 
 
@@ -60,7 +60,7 @@ export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
           keyboard: false
         });
       }
-    }, 1000);
+    }, 100);
   }
 
 

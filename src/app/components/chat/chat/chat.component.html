@@ -1,79 +1,81 @@
 <!-- @if(userDetails){ -->
 <div class="mainContainer">
+    <!-- Header -->
     <div class="userHeading d-flex justify-content-between">
-        <div class="user d-flex ">
+        <div class="user d-flex">
             <div class="image">
-                <img [src]="getImage(userDetails.profileBase64,userDetails.firstName)" alt="">
+                <img [src]="getImage(userDetails.profileBase64, userDetails.firstName)" alt="Profile">
             </div>
             <div class="name">
-                <!-- Muhamamd Nouman -->
-                {{userDetails.firstName + " " + userDetails.lastName}}
+                {{ userDetails.firstName + ' ' + userDetails.lastName }}
             </div>
         </div>
-        <div class="saharingIcons d-flex ">
-            <!-- <div class="vedioCall">
-                <i class="fa-solid fa-video"></i>
+        <div class="saharingIcons d-flex">
+            <div class="sharing-button-1" (click)="skipPartner()">
+                 <i class="fa-solid fa-forward"></i>
             </div>
-            <div class="audioCall">
+            <!-- <div class="audioCall">
                 <i class="fa-solid fa-phone"></i>
             </div> -->
-
         </div>
     </div>
-    <div class="chat">
 
-        @for(message of messages;track $index){
-
+    <!-- Chat Messages -->
+    <div class="chat" #chatContainer>
+        @for(message of messages; track $index) {
         <div class="main-text-class d-flex"
             [ngClass]="{'messages1': message?.userId != userId, 'messages2': message?.userId == userId || 0}">
+            <div
+                [ngClass]="{'opponentMessage': message?.userId != userId, 'myMessage': message?.userId == userId || 0}">
 
-            <div [ngClass]="{'opponentMessage': message?.userId != userId, 'myMessage': message?.userId == userId || 0}">
-                @if(message?.userId != userId){
+                <!-- Username for opponent -->
+                @if(message?.userId != userId) {
                 <div class="userDeatils">
                     <div class="userName">
-                        {{message.userName}}
+                        {{ message.userName }}
                     </div>
-
                 </div>
                 }
+
+                <!-- Actual message -->
                 <div class="main-message">
                     <div class="user-message">
                         {{ message?.message }}
                     </div>
+                    @if(this.userRole != 'default') {
                     <div class="date">
-                        {{message.timestamp | date:'shortTime'}}
+                        {{ message.timestamp | date: 'shortTime' }}
                     </div>
+                    }
                 </div>
             </div>
         </div>
         }
     </div>
+
+    <!-- Message Input -->
     <div class="textMessage">
         <div class="searchbar">
             <div class="searchbar-wrapper">
+
+                <!-- Search icon -->
                 <div class="searchbar-left">
-                    <div class="search-icon-wrapper">
-                        <span class="search-icon searchbar-icon">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </span>
-                    </div>
+                    <span class="search-icon searchbar-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
                 </div>
 
+                <!-- Input field -->
                 <div class="searchbar-center">
                     <div class="searchbar-input-spacer" (click)="sendMessage()"></div>
-
                     <input type="text" class="searchbar-input" maxlength="2048" name="q" autocapitalize="off"
-                        autocomplete="off" title="Search" role="combobox" placeholder="Enter Message"
+                        autocomplete="off" title="Enter message" role="combobox" placeholder="Enter Message"
                         [(ngModel)]="message" (keyup.enter)="sendMessage()">
                 </div>
 
-                <div class="searchbar-right">
-                    @if(message === ''){
-                    <i class="fa-solid fa-microphone"></i>
-                    }
-                    @if(message !== ''){
-                    <i class="fa-solid fa-arrow-right"></i>
-                    }
+                <!-- Send / Mic icon -->
+                <div class="searchbar-right" (click)="message !== '' ? sendMessage() : null">
+                    <i class="fa-solid" [ngClass]="message !== '' ? 'fa-arrow-right' : 'fa-microphone'"></i>
                 </div>
             </div>
         </div>
