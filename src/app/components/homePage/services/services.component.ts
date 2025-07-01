@@ -13,22 +13,22 @@ export class ServicesComponent {
   services = [
     {
       title: 'Real-Time Messaging',
-      description: 'Send and receive messages instantly with no delay — always in sync on every device.',
+      description: 'Enjoy fast, responsive random chat with strangers or friends — messages are instantly delivered and synced across all devices.',
       iconClass: 'first-service'
     },
     {
       title: 'Media & File Sharing',
-      description: 'Quickly share images, videos, voice notes, and documents with your contacts anytime.',
+      description: 'Send photos, videos, voice notes, and documents in your chat — making conversations more fun and expressive.',
       iconClass: 'second-service'
     },
     {
       title: 'Group Chats Made Easy',
-      description: 'Create groups, chat together, and manage conversations easily with intuitive tools.',
+      description: 'Create and manage group chats with ease. Talk with multiple people in a secure and interactive space.',
       iconClass: 'third-service'
     },
     {
       title: 'Secure & Private',
-      description: 'Your chats are fully encrypted, ensuring your conversations stay safe and confidential.',
+      description: 'Blabster uses encryption to protect your chat data — ensuring a completely anonymous and private experience.',
       iconClass: 'fourth-service'
     }
   ];

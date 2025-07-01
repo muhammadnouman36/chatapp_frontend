@@ -10,21 +10,22 @@ export class AboutComponent {
 
   aboutItems = [
     {
+      title: 'Anonymous Random Chat',
+      description: 'Chat instantly with strangers around the world — no login or signup needed.'
+    },
+    {
       title: 'Real-Time Messaging',
-      description: 'Instant messages that sync quickly across all your devices.'
+      description: 'Fast, responsive chat experience across all your devices without delays.'
     },
     {
-      title: '24/7 Support & Help',
-      description: 'Always here to help with any issues or questions you have.'
+      title: '24/7 Support & Moderation',
+      description: 'Our team ensures safe, clean, and spam-free chat for everyone.'
     },
     {
-      title: 'Bug Fixes & Updates',
-      description: 'Regular improvements to keep your chat experience smooth.'
-    },
-    {
-      title: 'Ongoing Updates',
-      description: 'We improve features often based on your helpful feedback.'
+      title: 'Regular Updates & Features',
+      description: 'We roll out new features often to improve your chatting experience.'
     }
   ];
+
 
 }

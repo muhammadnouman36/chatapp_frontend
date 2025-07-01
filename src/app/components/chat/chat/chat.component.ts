@@ -27,6 +27,20 @@ export class ChatComponent implements OnInit, OnDestroy {
   messages: message[] = [];
   timestamp = new Date().toISOString();
   userRole: string = UserRole.DEFAULT;
+  randomTexts = [
+    {
+      txt: 'Hi'
+    },
+    {
+      txt: 'Hello'
+    },
+    {
+      txt: 'How are you?'
+    },
+    {
+      txt: "What's up?"
+    },
+  ];
 
   @Input() userDetails: randomUserDeatils = new randomUserDeatils;
 
@@ -54,7 +68,7 @@ export class ChatComponent implements OnInit, OnDestroy {
     if (this.userRole == UserRole.DEFAULT) {
       this.userDetails = new randomUserDeatils;
       this.loadRandomMessages();
-      this.loadRandomPartnerName();
+      // this.loadRandomPartnerName();
       this.userId = 0;
     } else {
       const id = this._auth.getUserId();
@@ -81,6 +95,11 @@ export class ChatComponent implements OnInit, OnDestroy {
 
       }
     }
+  }
+
+  autoSendMessage(msg: string) {
+    this.message = msg;
+    this.sendMessage();
   }
 
 
@@ -129,6 +148,7 @@ export class ChatComponent implements OnInit, OnDestroy {
           timestamp: this.timestamp
         }
         this.messages.push(msg);
+        this.playMessageSound();
       }
       this.scrollToBottom();
     })
@@ -166,6 +186,14 @@ export class ChatComponent implements OnInit, OnDestroy {
 
   skipPartner() {
     this._chatHub.skipPartner();
+  }
+
+  private playMessageSound(): void {
+    const audio = new Audio('sounds/notification2.wav');
+    audio.load();
+    audio.play().catch((e) => {
+      console.warn('Auto-play prevented:', e);
+    });
   }
 
 }

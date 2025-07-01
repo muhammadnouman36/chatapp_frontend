@@ -14,6 +14,7 @@ export class BannerComponent {
 
   public radomChatButtonDetails: button = new button({
     buttonText: 'Random Chat',
-    routerLink: 'random-chat'
+    routerLink: 'random-chat',
+    buttonIcon : 'fa-regular fa-comments'
   })
 }

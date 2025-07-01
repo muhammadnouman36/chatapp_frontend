@@ -7,6 +7,7 @@ import { ChatHubService } from '../../../shared/services/chats/chat-hub.service'
 import { ButtonComponent } from '../../../shared/components/buttons/button/button.component';
 import { button } from '../../../shared/class/buttons.classes';
 import { Router } from '@angular/router';
+import { MetaService } from '../../../shared/services/meta.service';
 
 @Component({
   selector: 'app-random-chat',
@@ -36,7 +37,8 @@ export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private modal: NgbModal = inject(NgbModal);
   private readonly _chatHub: ChatHubService = inject(ChatHubService);
-  private router : Router = inject(Router);
+  private readonly metaService: MetaService = inject(MetaService);
+  private router: Router = inject(Router);
 
 
   userName: string = '';
@@ -49,6 +51,15 @@ export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit(): void {
     this.ChatSubsriptions();
+    this.metaService.updateTitle('Random Chat - Connect with Strangers Instantly');
+
+    this.metaService.updateMetaTags([
+      { name: 'description', content: 'Join random chat to meet new people anonymously. Start chatting instantly with strangers around the world on Blabster.' },
+      { name: 'keywords', content: 'random chat, chat with strangers, anonymous chat, online chat, blabster chat' },
+      { name: 'robots', content: 'index, follow' }
+    ]);
+
+    this.metaService.setCanonicalURL('https://blabster.site/random-chat');
   }
 
   ngOnDestroy(): void {

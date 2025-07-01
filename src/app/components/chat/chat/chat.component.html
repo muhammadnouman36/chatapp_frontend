@@ -12,13 +12,12 @@
         </div>
         <div class="saharingIcons d-flex">
             <div class="sharing-button-1" (click)="skipPartner()">
-                 <i class="fa-solid fa-forward"></i>
+                <i class="fa-solid fa-forward"></i>
             </div>
-            <!-- <div class="audioCall">
-                <i class="fa-solid fa-phone"></i>
-            </div> -->
         </div>
     </div>
+
+
 
     <!-- Chat Messages -->
     <div class="chat" #chatContainer>
@@ -28,7 +27,6 @@
             <div
                 [ngClass]="{'opponentMessage': message?.userId != userId, 'myMessage': message?.userId == userId || 0}">
 
-                <!-- Username for opponent -->
                 @if(message?.userId != userId) {
                 <div class="userDeatils">
                     <div class="userName">
@@ -37,7 +35,6 @@
                 </div>
                 }
 
-                <!-- Actual message -->
                 <div class="main-message">
                     <div class="user-message">
                         {{ message?.message }}
@@ -53,32 +50,36 @@
         }
     </div>
 
-    <!-- Message Input -->
-    <div class="textMessage">
-        <div class="searchbar">
-            <div class="searchbar-wrapper">
+    @if(message == '' && messages.length <= 0){ <div class="auto-suggest">
+        <div class="suggested-message" *ngFor="let suggestion of randomTexts" (click)="autoSendMessage(suggestion.txt)">
+            {{ suggestion.txt }}
+        </div>
+</div>
+}
+<!-- Message Input -->
+<div class="textMessage">
+    <div class="searchbar">
+        <div class="searchbar-wrapper">
+            <div class="searchbar-left">
+                <span class="search-icon searchbar-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+            </div>
 
-                <!-- Search icon -->
-                <div class="searchbar-left">
-                    <span class="search-icon searchbar-icon">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </span>
-                </div>
 
-                <!-- Input field -->
-                <div class="searchbar-center">
-                    <div class="searchbar-input-spacer" (click)="sendMessage()"></div>
-                    <input type="text" class="searchbar-input" maxlength="2048" name="q" autocapitalize="off"
-                        autocomplete="off" title="Enter message" role="combobox" placeholder="Enter Message"
-                        [(ngModel)]="message" (keyup.enter)="sendMessage()">
-                </div>
 
-                <!-- Send / Mic icon -->
-                <div class="searchbar-right" (click)="message !== '' ? sendMessage() : null">
-                    <i class="fa-solid" [ngClass]="message !== '' ? 'fa-arrow-right' : 'fa-microphone'"></i>
-                </div>
+            <div class="searchbar-center">
+                <div class="searchbar-input-spacer" (click)="sendMessage()"></div>
+                <input type="text" class="searchbar-input" maxlength="2048" name="q" autocapitalize="off"
+                    autocomplete="off" title="Enter message" role="combobox" placeholder="Enter Message"
+                    [(ngModel)]="message" (keyup.enter)="sendMessage()">
+            </div>
+
+            <div class="searchbar-right" (click)="message !== '' ? sendMessage() : null">
+                <i class="fa-solid" [ngClass]="message !== '' ? 'fa-arrow-right' : 'fa-microphone'"></i>
             </div>
         </div>
     </div>
+</div>
 </div>
 <!-- } -->

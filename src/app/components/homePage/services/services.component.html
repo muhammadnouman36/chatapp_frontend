@@ -2,32 +2,28 @@
   <div class="container">
     <div class="row">
       <div class="col-lg-8 offset-lg-2">
-        <div class="section-heading  wow fadeInDown" data-wow-duration="1s" data-wow-delay="0.5s">
+        <div class="section-heading wow fadeInDown" data-wow-duration="1s" data-wow-delay="0.5s">
           <h4>Smart <em>Messaging Features</em> Built for You</h4>
-          <img src="images/images-copy/heading-line-dec.png" alt="">
-          <p>Chat App makes chatting easier and more secure. Stay connected through real-time messaging, media sharing,
-            group conversations, and much more — all with speed and privacy in mind.</p>
-
+          <img src="images/images-copy/heading-line-dec.png" alt="Blabster Chat Features">
+          <p>
+            Blabster is a modern <strong>random chat app</strong> offering everything from <strong>real-time messaging</strong> to <strong>private group chats</strong> — all built for speed, privacy, and a seamless chatting experience with strangers or friends.
+          </p>
         </div>
       </div>
     </div>
   </div>
+
   <div class="container">
     <div class="row">
-      @for(service of services;track service){
+      @for(service of services; track service){
       <div class="col-lg-3">
         <div class="service-item" [ngClass]="service.iconClass">
           <div class="icon"></div>
           <h4>{{ service.title }}</h4>
           <p>{{ service.description }}</p>
-
-          <!-- <div class="text-button">
-          <a href="#">Read More <i class="fa fa-arrow-right"></i></a>
-        </div> -->
         </div>
       </div>
       }
     </div>
   </div>
-
 </div>
