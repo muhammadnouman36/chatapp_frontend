@@ -18,13 +18,13 @@ export class NavbarComponent {
 
   ngOnInit() {
     this.onScroll();
-    this.setName();
+    // this.setName();
 
 
-    const user = localStorage.getItem('name');
-    if (user) {
-      this.username = user;
-    }
+    // const user = localStorage.getItem('name');
+    // if (user) {
+    //   this.username = user;
+    // }
   }
 
   @HostListener('window:scroll', [])

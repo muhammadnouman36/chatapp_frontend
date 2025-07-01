@@ -1,235 +1,337 @@
-.image img {
-    width: 45px;
-    height: 45px;
-    object-fit: cover;
-    border-radius: 50%;
+// -------------------- Variables --------------------
+:root {
+  --white: #ffffff;
+  --richBlack: #0d1117;
+  --yalaBlue: #1d4ed8;
+  --mikadaYellow: #facc15;
+  --bgDark: #1a1a1a;
+  --borderGray: #2c2c2c;
 }
 
+// -------------------- Base Styling --------------------
 .mainContainer {
-    color: var(--white);
-}
+  color: var(--white);
+  background-color: var(--bgDark);
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
 
-.user {
-    padding-left: 3rem;
-    gap: 1rem;
+  .userHeading {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-}
-
-.userHeading {
-    align-items: center;
-    height: 60px;
+    height: 65px;
     background-color: var(--richBlack);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    padding-inline: 2rem;
 
-}
+    .user {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
 
-.saharingIcons {
-    padding-right: 2rem;
-    gap: 2rem
-}
-.main-text-class{
-    display: flex;
-}
+      .image img {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid var(--mikadaYellow);
+      }
 
-.date{
-    font-size: 0.7rem;
-    display: flex;
-    justify-content: flex-end;
-    align-items: flex-end;
-   
-}
-.messages1 {
-    justify-content: left !important;
-}
-
-.user-message{
-    font-size: 0.9rem;
-}
-.userName{
-    font-size: 0.8rem;
-    color: #ccc;
-}
-
-.myMessage {
-    background-color: var(--yalaBlue);    
-    padding: 0.25rem 1rem;
-    border-radius: 1rem 1rem 1rem 1rem;
-    margin-block: 5px;
-    width: fit-content;
-    min-width: 13%;
-    display: flex;
-    justify-content: space-between;
-    flex-direction: column;
-    max-width: 60%;
-
-    .date{
-        margin-top: -5px;
+      .name {
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
     }
-}
 
-.opponentMessage {
-    padding: 0.25rem 1rem;
-    border-radius: 1rem 1rem 1rem 1rem;
-    background-color: var(--mikadaYellow);
-    margin-block: 5px;
-    width: fit-content;
-    min-width: 20%;
-    display: flex;
-    justify-content: space-between;
-    flex-direction: column;
-    max-width: 60%;
-    .date{
-        margin-top: -20px;
+    .saharingIcons {
+      display: flex;
+      gap: 1.2rem;
+
+      .sharing-button-1 {
+        background-color: var(--mikadaYellow);
+        padding: 5px 21px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
     }
-}
+  }
 
-.main-message{
-    display: flex;
-    justify-content: space-between;
-    gap: 0.5rem;
-    flex-direction: column;
-}
+  .chat {
+    flex: 1;
+    padding: 1rem 2rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #555 transparent;
 
-.messages2 {
-    justify-content: right !important;
-
-}
-
-.chat {
-    height: 83vh;
-    padding: 0.5rem 2rem;
-    overflow-y: scroll;
-    scrollbar-width: thin;           /* Firefox */
-    scrollbar-color: #d3d3d3 transparent;
-  
     &::-webkit-scrollbar {
       width: 6px;
     }
-  
-    &::-webkit-scrollbar-track {
-      background: transparent;
-    }
-  
+
     &::-webkit-scrollbar-thumb {
-      background-color: #d3d3d3; 
-      border-radius: 10px;
+      background-color: #555;
+      border-radius: 8px;
     }
+
+    .main-text-class {
+      display: flex;
+      margin-block: 5px;
+
+      &.messages1 {
+        justify-content: flex-start;
+      }
+
+      &.messages2 {
+        justify-content: flex-end;
+      }
+
+      .opponentMessage,
+      .myMessage {
+        padding: 0.2rem 1rem;
+        border-radius: 1.2rem;
+        max-width: 60%;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        animation: fadeIn 0.3s ease;
+
+        .userDeatils {
+          .userName {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #bbb;
+            margin-bottom: 0.3rem;
+          }
+        }
+
+        .main-message {
+          .user-message {
+            font-size: 0.95rem;
+            line-height: 1.4;
+          }
+
+          .date {
+            font-size: 0.65rem;
+            text-align: right;
+            margin-top: 0.3rem;
+            opacity: 0.8;
+          }
+        }
+      }
+
+      .opponentMessage {
+        background-color: var(--mikadaYellow);
+        color: #000;
+      }
+
+      .myMessage {
+        background-color: var(--yalaBlue);
+        color: #fff;
+      }
+    }
+  }
+
+  .myMessage {
+    padding: 0.5rem 1rem !important;
+  }
+
+  .textMessage {
+    padding: 0.7rem 1rem;
+    background-color: var(--richBlack);
+    border-top: 1px solid var(--borderGray);
+    position: sticky;
+    bottom: 0;
+    z-index: 999;
+
+    .searchbar {
+      display: flex;
+      align-items: center;
+      height: 48px;
+      background-color: #2a2a2a;
+      border: 1px solid #3c3c3c;
+      border-radius: 30px;
+      padding: 0 5px 0 15px;
+      color: #ddd;
+      width: 100%;
+      transition: all 0.3s;
+
+      &:hover {
+        border-color: #555;
+        box-shadow: 0 0 5px #444;
+      }
+
+      .searchbar-wrapper {
+        display: flex;
+        align-items: center;
+        width: 100%;
+
+        .searchbar-left,
+        .searchbar-right {
+          display: flex;
+          align-items: center;
+        }
+
+        .searchbar-right {
+          background: var(--mikadaYellow);
+          color: var(--richBlack);
+          padding: 12px;
+          border-radius: 20px;
+          cursor: pointer;
+        }
+
+        .searchbar-center {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+
+          .searchbar-input-spacer {
+            cursor: pointer;
+          }
+
+          .searchbar-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            color: #fff;
+            width: 100%;
+            padding-inline: 10px;
+
+            &::placeholder {
+              color: #aaa;
+            }
+          }
+        }
+
+        .searchbar-icon {
+          color: #ccc;
+          font-size: 18px;
+          transition: color 0.3s;
+
+          &:hover {
+            color: var(--mikadaYellow);
+          }
+        }
+      }
+    }
+  }
 }
 
+// -------------------- Animations --------------------
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
 
-
-/* css for the text message  */
-.searchbar {
-    font-size: 14px;
-    font-family: arial, sans-serif;
-    color: #202124;
-    display: flex;
-    z-index: 3;
-    height: 44px;
-    background: white;
-    border: 1px solid #dfe1e5;
-    box-shadow: none;
-    border-radius: 24px;
-    margin: 0.2rem 0.5rem;
-    width: 95%;
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.searchbar:hover {
-    box-shadow: 0 1px 6px rgb(32 33 36 / 28%);
-    border-color: rgba(223, 225, 229, 0);
+// -------------------- Responsive --------------------
+@media (max-width: 768px) {
+  .mainContainer {
+    height: 100dvh;
+
+    .userHeading {
+      flex-direction: row;
+      align-items: flex-start;
+      height: auto;
+      padding: 1rem;
+      gap: 0.5rem;
+
+      .user {
+        padding-left: 0;
+        gap: 0.5rem;
+
+        .image img {
+          width: 40px;
+          height: 40px;
+        }
+
+        .name {
+          font-size: 1rem;
+        }
+      }
+
+      .saharingIcons {
+        gap: 0.8rem;
+        width: 100%;
+        justify-content: flex-end;
+
+        .sharing-button-1 {
+          padding: 4px 14px;
+          font-size: 0.85rem;
+        }
+      }
+    }
+
+    .chat {
+      padding: 0.5rem 1rem;
+
+      .main-text-class {
+
+        .opponentMessage,
+        .myMessage {
+          max-width: 85%;
+          font-size: 0.9rem;
+        }
+
+        .userDeatils .userName {
+          font-size: 0.7rem;
+        }
+
+        .date {
+          font-size: 0.6rem;
+        }
+      }
+    }
+
+    .textMessage {
+      padding: 0.5rem;
+
+      .searchbar {
+        height: 42px;
+        padding: 0 8px 0 12px;
+        border-radius: 24px;
+
+        .searchbar-wrapper {
+          .searchbar-center {
+            gap: 6px;
+
+            .searchbar-input {
+              font-size: 0.9rem;
+              padding-inline: 6px;
+            }
+          }
+
+          .searchbar-right {
+            padding: 10px;
+            border-radius: 50%;
+          }
+        }
+      }
+    }
+  }
 }
 
-.searchbar-wrapper {
-    flex: 1;
-    display: flex;
-    padding: 5px 8px 0 14px;
-}
+@media (max-width: 480px) {
+  .mainContainer {
+    .userHeading {
+      padding: 0.8rem;
+    }
 
-.searchbar-left {
-    font-size: 14px;
-    font-family: arial, sans-serif;
-    color: #202124;
-    display: flex;
-    align-items: center;
-    padding-right: 13px;
-    margin-top: -5px;
-}
-
-.search-icon-wrapper {
-    margin: auto;
-}
-
-.search-icon {
-    color: #9aa0a6;
-    height: 20px;
-    line-height: 20px;
-    width: 20px;
-}
-
-.searchbar-icon {
-    display: inline-block;
-    fill: currentColor;
-    height: 24px;
-    line-height: 24px;
-    position: relative;
-    width: 24px;
-    justify-content: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.searchbar-center {
-    display: flex;
-    flex: 1;
-    flex-wrap: wrap;
-}
-
-.searchbar-input-spacer {
-    color: transparent;
-    flex: 100%;
-    white-space: pre;
-    height: 34px;
-    font-size: 16px;
-}
-
-.searchbar-input {
-    background-color: transparent;
-    border: none;
-    margin: 0;
-    padding: 0;
-    color: rgba(0, 0, 0, .87);
-    word-wrap: break-word;
-    outline: none;
-    display: flex;
-    flex: 100%;
-    margin-top: -37px;
-    height: 34px;
-    font-size: 16px;
-    max-width: 100%;
-    width: 100%;
-}
-
-.searchbar-right {
-    display: flex;
-    flex: 0 0 auto;
-    margin: -5px 5px 0 0;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-}
-
-.searchbar-clear-icon {
-    margin-right: 12px
-}
-
-.voice-search {
-    flex: 1 0 auto;
-    display: flex;
-    cursor: pointer;
-    align-items: center;
-    border: 0;
-    background: transparent;
-    outline: none;
-    padding: 0 8px;
-    width: 2.8em;
+    .textMessage {
+      .searchbar-wrapper {
+        .searchbar-center .searchbar-input {
+          font-size: 0.85rem;
+        }
+      }
+    }
+  }
 }

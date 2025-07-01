@@ -1,9 +1,14 @@
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ChatHubService } from '../../../shared/services/chats/chat-hub.service';
 import { AuthService } from '../../../shared/services/auth.service';
 import { ChatViewControlService } from '../../../shared/services/chats/chat-view-control.service';
+import { randomUserDeatils } from '../../../shared/class/user.class';
+import { message } from '../../../shared/interface/chat.interface';
+import { UserService } from '../../../shared/services/user/user.service';
+import { UserRole } from '../../../shared/enums/user';
+import { randomChatSubject } from '../../../shared/class/chat.classe';
 
 
 @Component({
@@ -15,95 +20,70 @@ import { ChatViewControlService } from '../../../shared/services/chats/chat-view
   templateUrl: './chat.component.html',
   styleUrl: './chat.component.scss'
 })
-export class ChatComponent {
-  // ngOnInit(): void {
-  // this.getOppenetMessages();
-  // this.getMyMessages()
-  // }
+export class ChatComponent implements OnInit, OnDestroy {
 
-
-
-
-
-  // oppnentMessage: any[] = [];
-  // getOppenetMessages() {
-  // this.dummyData.Get('oppnentMessage').subscribe((output) => {
-  //   this.oppnentMessage = output;
-  //   console.log(this.oppnentMessage)
-  // })
-  // }
-  // newMessageContent = '';
-  // myMessage: any[] = [];
-  // getMyMessages() {
-  // this.dummyData.Get('messages').subscribe((output) => {
-  //   this.myMessage = output;
-  //   console.log(this.myMessage)
-  // })
-  // }
-  // sendMessage(): void {
-  // if (this.newMessageContent.trim()) {
-  //   const payload:any = {
-  //     sender: 'user',
-  //     content: this.newMessageContent,
-  //     // timestamp: new Date().toISOString()
-  //   };
-
-  //   this.dummyData.post(payload,'messages').subscribe(message => {
-  //     this.myMessage.push(message);
-  //     this.newMessageContent = '';
-  //   });
-  // }
-  // }
-
-
-  userId: any;  // User ID of the sender (can be fetched from authentication)
+  userId: number = 0;
   message: string = '';
-  messages: { userId: number, userName: string, message: string, timestamp: string }[] = [];
-  userDetails: any;
+  messages: message[] = [];
+  timestamp = new Date().toISOString();
+  userRole: string = UserRole.DEFAULT;
+
+  @Input() userDetails: randomUserDeatils = new randomUserDeatils;
+
+  @ViewChild('chatContainer') private chatContainer!: ElementRef;
+
+
 
   private readonly _auth: AuthService = inject(AuthService);
-    private readonly _chatViewCOntrol: ChatViewControlService = inject(ChatViewControlService);
-  
+  private readonly _chatViewCOntrol: ChatViewControlService = inject(ChatViewControlService);
+  private readonly _chatHub: ChatHubService = inject(ChatHubService);
+  private readonly _userService: UserService = inject(UserService);
 
-  constructor(private _chatHUb: ChatHubService) {
-    debugger
-    // const token = this._auth.getToken();
-    // if (token) {
-    //   this.userDetails = this._auth.getUserDetails();
-    //   this.userDetails= JSON.parse(this.userDetails);
-    //   this.userId = Number(this._auth.getUserId());
-    // }
+
+  constructor() {
   }
 
+
   ngOnInit(): void {
-
-
-    this._chatHUb.startConnection();
-    this._chatHUb.getMessages().subscribe(msg => {
-      this.messages.push(msg);
-      console.log("get message ",msg)
+    this._userService.getRole().subscribe((role) => {
+      this.userRole = role;
     });
 
 
-    this._chatViewCOntrol.getCurentChat().subscribe((chat)=>{
-      debugger
-      this.userDetails = chat;
-    })
+
+    if (this.userRole == UserRole.DEFAULT) {
+      this.userDetails = new randomUserDeatils;
+      this.loadRandomMessages();
+      this.loadRandomPartnerName();
+      this.userId = 0;
+    } else {
+      const id = this._auth.getUserId();
+      if (id) {
+        this.userId = id
+      }
+    }
+
   }
 
-
-  sendMessage(): void {
-    if (this.message && this.userDetails) {
-      const userName = this._auth.getUserFullName();
-      const timestamp = new Date().toISOString();
-
-      // this._chatHUb.sendMessage(this.userId, this.message,userName , timestamp);
-      this._chatHUb.sendMessagetoFriend(this.userDetails.id,this.message);
-      this.message = '';  
+  ngOnDestroy(): void {
+    if (this.userRole == UserRole.DEFAULT) {
+      this.onRandomDestroy();
     }
   }
 
-  
+
+
+  sendMessage(): void {
+    if (this.message) {
+      if (this.userRole == UserRole.DEFAULT) {
+        this.sendRandomMessage();
+      } else {
+
+      }
+    }
+  }
+
+
 
 
   getImage(img: string, name: any): string {
@@ -111,4 +91,81 @@ export class ChatComponent {
       return img;
     return this._auth.generateFallbackImage(name);
   }
+
+
+
+  sendRandomMessage() {
+    this._chatHub.sendMessage(this.message);
+    const msg: message = {
+      userId: 0,
+      message: this.message,
+      timestamp: this.timestamp
+    }
+    this.messages.push(msg);
+    this.message = '';
+    this.scrollToBottom();
+  }
+
+
+
+  loadRandomMessages() {
+    // this._chatHub.randomMessage.asObservable().subscribe((message) => {
+    //   if (message != null) {
+    //     const msg: message = {
+    //       userId: 1,
+    //       message: message,
+    //       timestamp: this.timestamp
+    //     }
+    //     this.messages.push(msg);
+    //   }
+    //   this.scrollToBottom();
+    // })
+
+    this._chatHub.randomChatSubject.getRandomMessage().subscribe((message) => {
+      if (message != null) {
+        const msg: message = {
+          userId: 1,
+          message: message,
+          timestamp: this.timestamp
+        }
+        this.messages.push(msg);
+      }
+      this.scrollToBottom();
+    })
+  }
+
+
+  loadRandomPartnerName() {
+    this._chatHub.randomChatSubject.getRandomPartnerName().subscribe((name: string) => {
+      this.userDetails.firstName = "";
+      if (name != '')
+        this.userDetails.lastName = `User(${name})`;
+    })
+  }
+
+  onRandomDestroy() {
+    this.messages = [];
+  }
+
+
+  scrollToBottom(): void {
+    try {
+      debugger
+      setTimeout(() => {
+        if (this.chatContainer) {
+          this.chatContainer.nativeElement.scroll({
+            top: this.chatContainer.nativeElement.scrollHeight,
+            behavior: 'smooth'
+          });
+        }
+      }, 100)
+    } catch (err) {
+      console.error('Scroll failed:', err);
+    }
+  }
+
+  skipPartner() {
+    this._chatHub.skipPartner();
+  }
+
 }

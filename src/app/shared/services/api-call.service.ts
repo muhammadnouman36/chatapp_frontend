@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http
 import { inject, Injectable } from '@angular/core';
 import { AuthService } from './auth.service';
 import { catchError, Observable, throwError } from 'rxjs';
+import { environment } from '../../../environment/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +14,7 @@ export class ApiCallService {
 
 
   //local server
-   private baseRoute = 'http://localhost:7206/api/';
+   private baseRoute = environment.apiUrl;
 
 
   private _authService = inject(AuthService);

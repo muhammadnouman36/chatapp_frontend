@@ -3,37 +3,20 @@
         <i class="fa-brands fa-slack"></i>
     </div>
     <div class="icons">
+        @for(nav of mainNav;track nav){
         <div class="navigators d-flex flex-column mt-4 mb-4">
-            <i class="fa-solid fa-message"></i>
-            <span>All Chats</span>
+            <i [class]="nav.icon"></i>
+            <span>{{nav.label}}</span>
         </div>
-        <div class="navigators d-flex flex-column mt-4 mb-4">
-            <i class="fa-solid fa-briefcase"></i>
-            <span>Work</span>
-        </div>
-        <div class="navigators d-flex flex-column mt-4 mb-4">
-            <i class="fa-solid fa-user-group"></i>
-            <span>Friends</span>
-        </div>
-        <div class="navigators d-flex flex-column mt-4 mb-4">
-            <i class="fa-solid fa-newspaper"></i>
-            <span>News</span>
-        </div>
-        <div class="navigators d-flex flex-column mt-4 mb-4">
-            <i class="fa-solid fa-box-archive"></i>
-            <span>Archives</span>
-        </div>
-        
+        }
     </div>
     <div class="seprater"></div>
-        <div class="accountHandlers">
-            <div class="handle d-flex flex-column mt-3 mb-3">
-                <i class="fa-solid fa-user"></i>
-                <span>Profile</span>
-            </div>
-            <div class="handle d-flex flex-column mt-3 mb-3" (click)="logOut()">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                <span>Logout</span>
-            </div>
+    <div class="accountHandlers">
+        @for(nav of accountNav;track nav){
+        <div class="handle d-flex flex-column mt-3 mb-3" (click)="nav.click ? nav.click() : null">
+            <i [class]="nav.icon"></i>
+            <span>{{nav.label}}</span>
         </div>
+        }
+    </div>
 </div>

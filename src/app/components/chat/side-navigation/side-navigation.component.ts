@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { AuthService } from '../../../shared/services/auth.service';
 import { Router } from '@angular/router';
+import { NavItem, defaultMainNavItems, defaultAccountNavItems } from '../../../shared/interface/sideNavigation';
 
 @Component({
   selector: 'app-side-navigation',
@@ -10,7 +11,10 @@ import { Router } from '@angular/router';
 })
 export class SideNavigationComponent {
 
+  public mainNav: NavItem[] = defaultMainNavItems;
+  public accountNav: NavItem[] = defaultAccountNavItems(() => this.logOut());
 
+  
   private readonly _auth : AuthService = inject(AuthService);
   private readonly router : Router = inject(Router);
 
