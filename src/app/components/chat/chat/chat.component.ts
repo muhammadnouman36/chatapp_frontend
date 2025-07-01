@@ -8,6 +8,7 @@ import { randomUserDeatils } from '../../../shared/class/user.class';
 import { message } from '../../../shared/interface/chat.interface';
 import { UserService } from '../../../shared/services/user/user.service';
 import { UserRole } from '../../../shared/enums/user';
+import { randomChatSubject } from '../../../shared/class/chat.classe';
 
 
 @Component({
@@ -30,6 +31,7 @@ export class ChatComponent implements OnInit, OnDestroy {
   @Input() userDetails: randomUserDeatils = new randomUserDeatils;
 
   @ViewChild('chatContainer') private chatContainer!: ElementRef;
+
 
 
   private readonly _auth: AuthService = inject(AuthService);
@@ -107,7 +109,19 @@ export class ChatComponent implements OnInit, OnDestroy {
 
 
   loadRandomMessages() {
-    this._chatHub.randomMessage.asObservable().subscribe((message) => {
+    // this._chatHub.randomMessage.asObservable().subscribe((message) => {
+    //   if (message != null) {
+    //     const msg: message = {
+    //       userId: 1,
+    //       message: message,
+    //       timestamp: this.timestamp
+    //     }
+    //     this.messages.push(msg);
+    //   }
+    //   this.scrollToBottom();
+    // })
+
+    this._chatHub.randomChatSubject.getRandomMessage().subscribe((message) => {
       if (message != null) {
         const msg: message = {
           userId: 1,
@@ -122,7 +136,7 @@ export class ChatComponent implements OnInit, OnDestroy {
 
 
   loadRandomPartnerName() {
-    this._chatHub.randomPartnerName.asObservable().subscribe((name: string) => {
+    this._chatHub.randomChatSubject.getRandomPartnerName().subscribe((name: string) => {
       this.userDetails.firstName = "";
       if (name != '')
         this.userDetails.lastName = `User(${name})`;

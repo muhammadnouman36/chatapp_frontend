@@ -2,16 +2,15 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
 import { environment } from '../../../../environment/environment';
+import { randomChatSubject } from '../../class/chat.classe';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ChatHubService {
   public hubConnection!: HubConnection;
-  public randomMessage: BehaviorSubject<any> = new BehaviorSubject<any>(null);
-  public randomPartnerName: BehaviorSubject<string> = new BehaviorSubject<string>('Anonymous');
-  public totalUserCounts: BehaviorSubject<any> = new BehaviorSubject<any>(null);
 
+  public randomChatSubject : randomChatSubject = new randomChatSubject();
 
   private hubLink: string = environment.hubUrl;
 
@@ -35,48 +34,48 @@ export class ChatHubService {
 
     this.hubConnection.on('PartnerFound', (partnerName: string) => {
       console.log('Connected to:', partnerName);
-      this.randomPartnerName.next(partnerName)
+      this.randomChatSubject.setRandomPartnerName(partnerName);
+      this.randomChatSubject.setIsPartnerLeft(false);
+      this.randomChatSubject.setIsPartnerFound(true);
+      this.randomChatSubject.setisPartnerAvaliable(true);
 
     });
 
     this.hubConnection.on('ReceiveMessage', (message) => {
       console.log("msg", message);
-      this.randomMessage.next(message);
+      this.randomChatSubject.setRandomMessage(message);
     });
 
     this.hubConnection.on('PartnerLeft', () => {
       console.log('Partner disconnected');
-      // Reset UI or show waiting screen
+      this.randomChatSubject.setIsPartnerLeft(true);
     });
 
     this.hubConnection.on('ConnectionStatsUpdated', (stats) => {
-      this.totalUserCounts.next(stats);
+      // this.totalUserCounts.next(stats);
+      this.randomChatSubject.settotalUsersCounts(stats);
     });
 
     this.hubConnection.on('NoPartnerAvailable', () => {
-      alert('No partner available right now. Waiting for someone to join...');
+      console.log('No partner available right now. Waiting for someone to join...');
+      this.randomChatSubject.setisPartnerAvaliable(false);
     });
   }
 
 
 
-  sendMessage(message: string) {
+  public sendMessage(message: string) {
     this.hubConnection.invoke('SendRandomMessage', message);
   }
 
 
-  getRandomUsersCounts() {
-    // this.hubConnection.invoke('GetConnectionStats').then(stats => {
-    //   console.log('Stats:', stats);
-    // });
-  }
 
   public skipPartner() {
     this.hubConnection.invoke("SkipAndConnectNext").catch(err => console.error(err));
   }
 
 
-  disconnect() {
+  public disconnect() {
     this.hubConnection.stop();
   }
 

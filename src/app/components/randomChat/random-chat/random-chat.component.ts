@@ -6,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { ChatHubService } from '../../../shared/services/chats/chat-hub.service';
 import { ButtonComponent } from '../../../shared/components/buttons/button/button.component';
 import { button } from '../../../shared/class/buttons.classes';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-random-chat',
@@ -21,15 +22,21 @@ import { button } from '../../../shared/class/buttons.classes';
 export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
 
   @ViewChild('userNameModal') userNameModel!: TemplateRef<any>;
+  @ViewChild('noPartnerModal') noPartnerModal!: TemplateRef<any>;
 
   public submitButton: button = new button({
     buttonText: 'Submit',
     buttonIcon: 'fa-solid fa-arrow-right'
   });
+
+  waitingSeconds: number = 0;
+  waitingInterval: any;
+
   public totalUserCounts: any = null;
 
   private modal: NgbModal = inject(NgbModal);
   private readonly _chatHub: ChatHubService = inject(ChatHubService);
+  private router : Router = inject(Router);
 
 
   userName: string = '';
@@ -41,7 +48,7 @@ export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
   ngOnInit(): void {
-    this.getTotalUserCounts();
+    this.ChatSubsriptions();
   }
 
   ngOnDestroy(): void {
@@ -51,23 +58,14 @@ export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
   ngAfterViewInit(): void {
-    setTimeout(() => {
-      if (this.userNameModel) {
-        this.modalRef = this.modal.open(this.userNameModel, {
-          centered: true,
-          size: 'md',
-          backdrop: 'static',
-          keyboard: false
-        });
-      }
-    }, 100);
+    this.openModal(this.userNameModel);
   }
 
 
   submitUserName() {
     if (this.userName.trim().length >= 3) {
       this.startChatConnection();
-      this.modal.dismissAll();
+      this.closeModal();
     }
   }
 
@@ -79,13 +77,79 @@ export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
   getTotalUserCounts() {
-    this._chatHub.totalUserCounts.asObservable().subscribe((stats: any) => {
+    this._chatHub.randomChatSubject.gettotalUsersCounts().subscribe((stats: any) => {
       if (stats != null)
         this.totalUserCounts = stats
     })
   }
 
+  getIsPartnerAvaliable() {
+    this._chatHub.randomChatSubject.getisPartnerAvaliable().subscribe((res: boolean | null) => {
+      if (res != null && !res) {
+        this.openModal(this.noPartnerModal);
+        this.waitingSeconds = 0;
+        this.startWaitingTimer();
+      } else {
+        this.stopWaitingTimer();
+        this.closeModal();
+      }
+    })
+  }
 
+
+
+  ChatSubsriptions() {
+    this.getTotalUserCounts();
+    this.getIsPartnerAvaliable();
+  }
+
+
+
+  openModal(malRefrence: any) {
+    setTimeout(() => {
+      if (malRefrence) {
+        this.modalRef = this.modal.open(malRefrence, {
+          centered: true,
+          size: 'md',
+          backdrop: 'static',
+          keyboard: false
+        });
+      }
+    }, 100);
+  }
+
+
+  closeModal() {
+    this.modal.dismissAll();
+  }
+
+  cancelWaiting(): void {
+    this.stopWaitingTimer();
+    this.router.navigate([''])
+  }
+
+  private startWaitingTimer(): void {
+    this.waitingInterval = setInterval(() => {
+      this.waitingSeconds++;
+    }, 1000);
+  }
+
+  private stopWaitingTimer(): void {
+    if (this.waitingInterval) {
+      clearInterval(this.waitingInterval);
+      this.waitingInterval = null;
+    }
+  }
+
+  get formattedWaitingTime(): string {
+    const minutes = Math.floor(this.waitingSeconds / 60);
+    const seconds = this.waitingSeconds % 60;
+    return `${this.pad(minutes)}:${this.pad(seconds)}`;
+  }
+
+  private pad(value: number): string {
+    return value < 10 ? '0' + value : value.toString();
+  }
 
 
 }
