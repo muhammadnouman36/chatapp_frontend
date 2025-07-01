@@ -2,3 +2,41 @@
 header {
    position: fixed  !important;
 }
+
+/* General Paragraph Styles */
+p {
+  font-size: 16px; /* Increase font size for prominence */
+  color: #2a2a2a; /* Consistent text color with navigation links */
+  line-height: 1.6; /* Ensuring good readability */
+  font-weight: 500; /* Slightly heavier text for better visibility */
+  margin: 20px 0; /* Adequate spacing above and below paragraphs */
+  letter-spacing: 0.5px; /* Slight letter-spacing for clarity */
+  transition: color 0.3s ease, background-color 0.3s ease; /* Smooth transition effects */
+  text-align: center; /* Center align text to match header behavior */
+  max-width: 90%; /* Prevent text from stretching too wide */
+  margin-left: auto; 
+  margin-right: auto; /* Centers the paragraph in its container */
+}
+
+/* Hover State for Paragraph */
+p:hover {
+  color: #4b8ef1; /* Highlight color when hovered, similar to active links in the navigation */
+  background-color: #f7f7f7; /* Light background color for hover effect */
+  padding: 10px; /* Adds a bit of padding on hover to give the text more focus */
+  border-radius: 5px; /* Slight rounding for visual softness */
+}
+
+/* Responsive Design for Paragraphs */
+@media (max-width: 1200px) {
+  p {
+    font-size: 17px; /* Slightly larger font on larger screens */
+    line-height: 1.7; /* Adjust line-height for better readability */
+  }
+}
+
+@media (max-width: 767px) {
+  p {
+    font-size: 15px; /* Slightly smaller text on mobile screens */
+    line-height: 1.6; /* Adjust line-height for mobile */
+  }
+}

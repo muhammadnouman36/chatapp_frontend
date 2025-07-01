@@ -10,12 +10,17 @@
             <!-- ***** Logo End ***** -->
             <!-- ***** Menu Start ***** -->
             <ul class="nav">
-              <li class="scroll-to-section"><a href="#top" class="active">Home</a></li>
-              <li class="scroll-to-section"><a href="#services">Services</a></li>
-              <li class="scroll-to-section"><a >About</a></li>
-              <li class="scroll-to-section"><a >Pricing</a></li>
-              <li class="scroll-to-section"><a >Newsletter</a></li>
-              <li><div class="gradient-button"><a id="modal_trigger"  routerLink="/authentication" ><i class="fa fa-sign-in-alt"></i> Sign In Now</a></div></li> 
+              <li class="scroll-to-section"><a href="#top" [class.active]="activeSection === 'top'">Home</a></li>
+              <li class="scroll-to-section"><a href="#services"  [class.active]="activeSection === 'services'">Services</a></li>
+              <li class="scroll-to-section"><a href="#about"  [class.active]="activeSection === 'about'" >About</a></li>
+              <li class="scroll-to-section"><a href="#pricing" [class.active]="activeSection === 'pricing'">Pricing</a></li>
+              <li class="scroll-to-section"><a href="#newsletter"  [class.active]="activeSection === 'newsletter'" >Newsletter</a></li>
+              @if(username){
+                <p class="username-paragraph">{{username}}</p>
+              }@else {
+                <li><div class="gradient-button"><a id="modal_trigger"  routerLink="/authentication" ><i class="fa fa-sign-in-alt"></i> Sign In Now</a></div></li> 
+                
+              }
             </ul>        
             <a class='menu-trigger'>
                 <span>Menu</span>

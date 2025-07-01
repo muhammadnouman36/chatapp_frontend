@@ -18,8 +18,6 @@ import { LoginSignupComponent } from '../../authentication/login-signup/login-si
     ClientsComponent,
     PricingComponent,
     FooterComponent,
-    // LoginSignupComponent
-
 ],
   templateUrl: './home-content.component.html',
   styleUrl: './home-content.component.scss'
