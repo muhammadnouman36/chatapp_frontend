@@ -1,10 +1,10 @@
 import { NgFor, NgIf } from '@angular/common';
- import { Component } from '@angular/core';
+import { Component } from '@angular/core';
 
 
 @Component({
   selector: 'app-clients',
-  imports: [ NgFor],
+  imports: [NgFor],
   templateUrl: './clients.component.html',
   styleUrl: './clients.component.scss'
 })
@@ -12,28 +12,28 @@ export class ClientsComponent {
 
 
 
- activeIndex = 0;
+  activeIndex = 0;
 
   clients = [
     {
-      name: 'David Martino Co',
-      shortName: 'David Martino',
+      name: 'David Martino',
+      shortName: 'David M.',
       date: '30 November 2021',
       category: 'Financial Apps',
       rating: 4.8,
-      message: '“Lorem ipsum dolor sit amet, consectetur adipiscing elit...”',
+      message: '“This chat app transformed the way our financial team communicates. Fast, secure, and incredibly reliable — highly recommended.”',
       image: 'images/images-copy/client-image.jpg',
-      position: 'CEO of David Company',
+      position: 'CEO, Martino Finance'
     },
     {
-      name: 'Jake Harris Nyo',
-      shortName: 'Jake H. Nyo',
+      name: 'Jake Harrison',
+      shortName: 'Jake H.',
       date: '29 November 2021',
       category: 'Digital Business',
       rating: 4.5,
-      message: '“CTO, Lorem ipsum dolor sit amet, consectetur adipiscing elit...”',
+      message: '“We’ve integrated this platform into our digital operations, and the real-time sync across devices is top-notch.”',
       image: 'images/images-copy/client-image.jpg',
-      position: 'CTO of Digital Company',
+      position: 'CTO, NyoTech Solutions'
     },
     {
       name: 'May Catherina',
@@ -41,31 +41,32 @@ export class ClientsComponent {
       date: '27 November 2021',
       category: 'Business & Economics',
       rating: 4.7,
-      message: '“May, Lorem ipsum dolor sit amet, consectetur adipiscing elit...”',
+      message: '“As a startup founder, communication is key. This app made it easier for my remote teams to collaborate without a hitch.”',
       image: 'images/images-copy/client-image.jpg',
-      position: 'Founder of Catherina Co.',
+      position: 'Founder, Catherina Group'
     },
     {
-      name: 'Random User',
-      shortName: 'Random Staff',
+      name: 'Sarah Malik',
+      shortName: 'Sarah M.',
       date: '24 November 2021',
       category: 'New App Ecosystem',
-      rating: 3.9,
-      message: '“Lorem ipsum dolor sit amet, consectetur adipiscing elit...”',
+      rating: 4.2,
+      message: '“I’ve tried a dozen messaging tools, but this one stood out for its simplicity and speed. It just works — no fluff.”',
       image: 'images/images-copy/client-image.jpg',
-      position: 'Manager, Digital Company',
+      position: 'Product Manager, AppCore'
     },
     {
-      name: 'Mark Amber Do',
-      shortName: 'Mark Am',
+      name: 'Mark Donovan',
+      shortName: 'Mark D.',
       date: '21 November 2021',
       category: 'Web Development',
       rating: 4.3,
-      message: '“Mark, Lorem ipsum dolor sit amet, consectetur adipiscing elit...”',
+      message: '“Communication between developers is crucial. This chat app fits perfectly into our dev workflow. Great UI too!”',
       image: 'images/images-copy/client-image.jpg',
-      position: 'CTO, Amber Do Company',
+      position: 'Lead Developer, Amber Devs'
     }
   ];
+
 
   selectClient(index: number) {
     this.activeIndex = index;

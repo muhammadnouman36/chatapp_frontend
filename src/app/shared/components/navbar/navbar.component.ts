@@ -7,7 +7,7 @@ import { NgIf } from '@angular/common';
 @Component({
   selector: 'app-navbar',
   imports: [
-    RouterLink
+    // RouterLink
   ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss'
@@ -43,14 +43,19 @@ export class NavbarComponent {
     }
 
     this.activeSection = '';
-  
-}
-  setName(){
+
+    this.isScrolled = window.scrollY > 200;
+
+  }
+
+  isScrolled = false;
+
+  setName() {
     localStorage.setItem('name', 'laiba')
   }
- getName(){
-  localStorage.getItem('name')
- }
+  getName() {
+    localStorage.getItem('name')
+  }
 
 
 }

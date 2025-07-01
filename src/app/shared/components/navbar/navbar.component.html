@@ -1,34 +1,42 @@
-<header class="header-area header-sticky wow slideInDown" data-wow-duration="0.75s" data-wow-delay="0s">
-    <div class="container">
-      <div class="row">
-        <div class="col-12">
-          <nav class="main-nav">
-            <!-- ***** Logo Start ***** -->
-            <a  class="logo">
-              <img src="images/images-copy/logo.png" alt="Chain App Dev">
-            </a>
-            <!-- ***** Logo End ***** -->
-            <!-- ***** Menu Start ***** -->
-            <ul class="nav">
-              <li class="scroll-to-section"><a href="#top" [class.active]="activeSection === 'top'">Home</a></li>
-              <li class="scroll-to-section"><a href="#services"  [class.active]="activeSection === 'services'">Services</a></li>
-              <li class="scroll-to-section"><a href="#about"  [class.active]="activeSection === 'about'" >About</a></li>
-              <li class="scroll-to-section"><a href="#pricing" [class.active]="activeSection === 'pricing'">Pricing</a></li>
-              <li class="scroll-to-section"><a href="#newsletter"  [class.active]="activeSection === 'newsletter'" >Newsletter</a></li>
-              @if(username){
-                <p class="username-paragraph">{{username}}</p>
-              }@else {
-                <li><div class="gradient-button"><a id="modal_trigger"  routerLink="/authentication" ><i class="fa fa-sign-in-alt"></i> Sign In Now</a></div></li> 
-                
-              }
-            </ul>        
-            <a class='menu-trigger'>
-                <span>Menu</span>
-            </a>
-            <!-- ***** Menu End ***** -->
-          </nav>
-        </div>
+<header class="header-area header-sticky wow slideInDown" data-wow-duration="0.75s" data-wow-delay="0s" [class.scrolled]="isScrolled">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <nav class="main-nav" >
+          <!-- ***** Logo Start ***** -->
+          <!-- <a class="logo">
+            <img src="images/images-copy/logo.png" alt="Chain App Dev">
+          </a> -->
+          <a class="logo d-flex align-items-center gap-2">
+            <img src="logos/logo-side-img.png" alt="Chain App Dev" style="height: 30px; width: 30px;">
+            <span class="fw-bold text-dark">Blabster</span>
+          </a>
+          <!-- ***** Logo End ***** -->
+          <!-- ***** Menu Start ***** -->
+          <ul class="nav">
+            <li class="scroll-to-section"><a href="#top" [class.active]="activeSection === 'top'">Home</a></li>
+            <li class="scroll-to-section"><a href="#services" [class.active]="activeSection === 'services'">Services</a>
+            </li>
+            <li class="scroll-to-section"><a href="#about" [class.active]="activeSection === 'about'">About</a></li>
+            <!-- <li class="scroll-to-section"><a href="#pricing" [class.active]="activeSection === 'pricing'">Pricing</a>
+            </li> -->
+            <!-- <li class="scroll-to-section"><a href="#newsletter"
+                [class.active]="activeSection === 'newsletter'">Newsletter</a></li>
+            @if(username){
+            <p class="username-paragraph">{{username}}</p>
+            }@else {
+            <li>
+              <div class="gradient-button"><a id="modal_trigger" routerLink="/authentication"><i
+                    class="fa fa-sign-in-alt"></i> Sign In Now</a></div>
+            </li>
+            } -->
+          </ul>
+          <a class='menu-trigger'>
+            <span>Menu</span>
+          </a>
+          <!-- ***** Menu End ***** -->
+        </nav>
       </div>
     </div>
-  </header>
-
+  </div>
+</header>

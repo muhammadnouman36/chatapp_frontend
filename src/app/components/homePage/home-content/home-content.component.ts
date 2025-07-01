@@ -16,7 +16,7 @@ import { LoginSignupComponent } from '../../authentication/login-signup/login-si
     ServicesComponent,
     AboutComponent,
     ClientsComponent,
-    PricingComponent,
+    // PricingComponent,
     FooterComponent,
 ],
   templateUrl: './home-content.component.html',
