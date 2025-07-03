@@ -10,9 +10,9 @@ import { randomChatSubject } from '../../class/chat.classe';
 export class ChatHubService {
   public hubConnection!: HubConnection;
 
-  public randomChatSubject : randomChatSubject = new randomChatSubject();
+  public randomChatSubject: randomChatSubject = new randomChatSubject();
 
-  private hubLink: string = environment.hubLiveUrl;
+  private hubLink: string = environment.hubUrl;
 
   constructor(
   ) {
@@ -72,6 +72,41 @@ export class ChatHubService {
 
   public skipPartner() {
     this.hubConnection.invoke("SkipAndConnectNext").catch(err => console.error(err));
+  }
+
+
+  async checkUsernameBeforeConnect(username: string): Promise<boolean> {
+    const tempConnection = new HubConnectionBuilder()
+      .withUrl(this.hubLink)
+      .build();
+
+    await tempConnection.start();
+
+    let isExists = false;
+
+    try {
+      isExists = await tempConnection.invoke<boolean>("CheckUsernameExists", username);
+      console.log("Username check result:", isExists);
+    } catch (err) {
+      console.error("Username check failed", err);
+      isExists = true;
+    }
+
+    await tempConnection.stop();
+    return isExists;
+  }
+
+
+
+  checkUsernameExists(username: string): void {
+    this.hubConnection.invoke<boolean>("CheckUsernameExists", username)
+      .then(isExists => {
+        this.randomChatSubject.setIsUserNameAlreadyExsists(isExists);
+      })
+      .catch(err => {
+        console.error("Username check failed", err);
+        this.randomChatSubject.setIsUserNameAlreadyExsists(null);
+      });
   }
 
 

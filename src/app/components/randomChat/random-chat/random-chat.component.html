@@ -17,11 +17,14 @@
                     <label for="username" class="form-label fw-medium">Username</label>
                     <input type="text" id="username" name="username" required minlength="3" [(ngModel)]="userName"
                         class="form-control form-control-lg rounded-3 shadow-sm field"
-                        placeholder="Enter a unique username" />
+                        placeholder="Enter a unique username" (input)="onUsernameTyping()" />
                     @if (usernameForm.submitted && usernameForm.controls['username'].invalid) {
                     <div class="text-danger mt-2 small">
                         ⚠️ Username is required (min 3 characters).
                     </div>
+                    }
+                    @if(isUserNameExsists){
+                        UserName Already Exsists
                     }
                 </div>
 

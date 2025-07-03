@@ -7,6 +7,7 @@ export class randomChatSubject {
     private isPartnerLeft: BehaviorSubject<boolean | null> = new BehaviorSubject<boolean | null>(null);
     private isPartnerFound: BehaviorSubject<boolean | null> = new BehaviorSubject<boolean | null>(null);
     private isPartnerAvaliable: BehaviorSubject<boolean | null> = new BehaviorSubject<boolean | null>(null);
+    private isUserNameAlreadyExsists: BehaviorSubject<boolean | null> = new BehaviorSubject<boolean | null>(null);
 
 
     public setRandomMessage(message: string) {
@@ -54,6 +55,13 @@ export class randomChatSubject {
 
     public getisPartnerAvaliable(): Observable<boolean | null> {
         return this.isPartnerAvaliable.asObservable();
+    }
+    public setIsUserNameAlreadyExsists(res: boolean | null) {
+        this.isUserNameAlreadyExsists.next(res);
+    }
+
+    public getIsUserNameAlreadyExsists(): Observable<boolean | null> {
+        return this.isUserNameAlreadyExsists.asObservable();
     }
 
 

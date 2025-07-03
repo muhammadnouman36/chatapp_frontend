@@ -64,6 +64,13 @@ export class ChatComponent implements OnInit, OnDestroy {
     });
 
 
+    window.addEventListener('resize', () => {
+      const appEl = document.getElementById('mainContainer');
+      if (appEl) {
+        appEl.style.height = `${window.innerHeight}px`;
+      }
+    });
+
 
     if (this.userRole == UserRole.DEFAULT) {
       this.userDetails = new randomUserDeatils;
@@ -189,7 +196,7 @@ export class ChatComponent implements OnInit, OnDestroy {
   }
 
   private playMessageSound(): void {
-    const audio = new Audio('sounds/notification2.wav');
+    const audio = new Audio('sounds/notification.wav');
     audio.load();
     audio.play().catch((e) => {
       console.warn('Auto-play prevented:', e);

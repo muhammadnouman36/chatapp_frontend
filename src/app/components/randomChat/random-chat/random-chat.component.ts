@@ -32,6 +32,7 @@ export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
 
   waitingSeconds: number = 0;
   waitingInterval: any;
+  isUserNameExsists: boolean = false;
 
   public totalUserCounts: any = null;
 
@@ -73,8 +74,25 @@ export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
 
+  onUsernameTyping() {
+    // this._chatHub.checkUsernameExists(username);
+    if (this.userName != "") {
+      this._chatHub.checkUsernameBeforeConnect(this.userName)
+      .then(exists => {
+        debugger
+        if (exists) {
+          this.isUserNameExsists = true;
+          this._chatHub.randomChatSubject.setIsUserNameAlreadyExsists(true);
+        } else {
+          this.isUserNameExsists = false;
+          this._chatHub.randomChatSubject.setIsUserNameAlreadyExsists(true);
+        }
+      });
+    }
+  }
+
   submitUserName() {
-    if (this.userName.trim().length >= 3) {
+    if (this.userName.trim().length >= 3 && !this.isUserNameExsists) {
       this.startChatConnection();
       this.closeModal();
     }
@@ -107,11 +125,14 @@ export class RandomChatComponent implements OnInit, AfterViewInit, OnDestroy {
     })
   }
 
+  
+
 
 
   ChatSubsriptions() {
     this.getTotalUserCounts();
     this.getIsPartnerAvaliable();
+    // this.getIsUserNameAlreadyEsists();
   }
 
 
