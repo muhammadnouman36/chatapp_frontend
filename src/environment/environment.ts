@@ -3,5 +3,5 @@ export const environment = {
   apiUrl: 'http://localhost:7206/api/',
   hubUrl: 'http://localhost:7206/ChatHub',
   apiLiveUrl: 'https://banamcode-chatapp-backend.up.railway.app/api/',
-  hubLiveUrl: 'https://banamcode-chatapp-backend.up.railway.app/ChatHub'
+  hubLiveUrl: 'http://chatapp-backend.runasp.net/ChatHub'
 };
