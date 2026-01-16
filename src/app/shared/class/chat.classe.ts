@@ -8,6 +8,9 @@ export class randomChatSubject {
     private isPartnerFound: BehaviorSubject<boolean | null> = new BehaviorSubject<boolean | null>(null);
     private isPartnerAvaliable: BehaviorSubject<boolean | null> = new BehaviorSubject<boolean | null>(null);
     private isUserNameAlreadyExsists: BehaviorSubject<boolean | null> = new BehaviorSubject<boolean | null>(null);
+    private isTyping: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+    private isPartnerTyping: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+
 
 
     public setRandomMessage(message: string) {
@@ -62,6 +65,20 @@ export class randomChatSubject {
 
     public getIsUserNameAlreadyExsists(): Observable<boolean | null> {
         return this.isUserNameAlreadyExsists.asObservable();
+    }
+
+
+    public setTypingStatus(status:boolean){
+        this.isTyping.next(status);
+    }
+    public getTypingStatus():Observable<boolean> {
+        return this.isTyping.asObservable();
+    }
+    public setPartnerTypingStatus(status:boolean){
+        this.isPartnerTyping.next(status);
+    }
+    public getPartnerTypingStatus():Observable<boolean>{
+        return this.isPartnerTyping.asObservable();
     }
 
 

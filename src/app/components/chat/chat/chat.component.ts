@@ -26,6 +26,7 @@ export class ChatComponent implements OnInit, OnDestroy {
   message: string = '';
   messages: message[] = [];
   timestamp = new Date().toISOString();
+  isPartnerTyping: boolean = false;
   userRole: string = UserRole.DEFAULT;
   randomTexts = [
     {
@@ -49,7 +50,7 @@ export class ChatComponent implements OnInit, OnDestroy {
 
 
   private readonly _auth: AuthService = inject(AuthService);
-  private readonly _chatViewCOntrol: ChatViewControlService = inject(ChatViewControlService);
+  // private readonly _chatViewCOntrol: ChatViewControlService = inject(ChatViewControlService);
   private readonly _chatHub: ChatHubService = inject(ChatHubService);
   private readonly _userService: UserService = inject(UserService);
 
@@ -62,14 +63,17 @@ export class ChatComponent implements OnInit, OnDestroy {
     this._userService.getRole().subscribe((role) => {
       this.userRole = role;
     });
+    this._chatHub.randomChatSubject.getPartnerTypingStatus().subscribe((status: boolean) => {
+      console.log("typing Status",this.isPartnerTyping);
+      this.isPartnerTyping = status;
+    })
 
-
-    window.addEventListener('resize', () => {
-      const appEl = document.getElementById('mainContainer');
-      if (appEl) {
-        appEl.style.height = `${window.innerHeight}px`;
-      }
-    });
+    // window.addEventListener('resize', () => {
+    //   const appEl = document.getElementById('mainContainer');
+    //   if (appEl) {
+    //     appEl.style.height = `${window.innerHeight}px`;
+    //   }
+    // });
 
 
     if (this.userRole == UserRole.DEFAULT) {
@@ -201,6 +205,25 @@ export class ChatComponent implements OnInit, OnDestroy {
     audio.play().catch((e) => {
       console.warn('Auto-play prevented:', e);
     });
+  }
+
+
+
+  private typingTimeout: any;
+
+  onTyping() {
+    this._chatHub.onTyping();
+    clearTimeout(this.typingTimeout);
+    this.typingTimeout = setTimeout(() => {
+      this._chatHub.onStopTyping();
+    }, 1000);
+  }
+
+  onStopTyping() {
+    // clearTimeout(this.typingTimeout);
+    // this.typingTimeout = setTimeout(() => {
+    //   this._chatHub.randomChatSubject.setTypingStatus(false);
+    // }, 1000);
   }
 
 }

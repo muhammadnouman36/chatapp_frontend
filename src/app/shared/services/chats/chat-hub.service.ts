@@ -12,7 +12,7 @@ export class ChatHubService {
 
   public randomChatSubject: randomChatSubject = new randomChatSubject();
 
-  private hubLink: string = environment.hubLiveUrl;
+  private hubLink: string = environment.hubUrl;
 
   constructor(
   ) {
@@ -60,6 +60,11 @@ export class ChatHubService {
       console.log('No partner available right now. Waiting for someone to join...');
       this.randomChatSubject.setisPartnerAvaliable(false);
     });
+    this.hubConnection.on("PartnerTyping", (isTyping: boolean) => {
+      console.log("hub typing ststua",isTyping)
+      this.randomChatSubject.setPartnerTypingStatus(isTyping);
+    });
+    // this.getpartnerTypingStatus();
   }
 
 
@@ -109,9 +114,25 @@ export class ChatHubService {
       });
   }
 
+  onTyping() {
+    this.hubConnection.invoke("StartTyping");
+  }
+
+
+  onStopTyping() {
+    this.hubConnection.invoke("StopTyping");
+  }
+
+  private getpartnerTypingStatus() {
+    this.hubConnection.on("PartnerTyping", (isTyping: boolean) => {
+      this.randomChatSubject.setPartnerTypingStatus(isTyping);
+    });
+  }
 
   public disconnect() {
     this.hubConnection.stop();
   }
+
+
 
 }
