@@ -1,7 +1,372 @@
-<app-navbar></app-navbar>
+<!-- <app-navbar></app-navbar>
 <app-banner></app-banner>
 <app-services></app-services>
 <app-about></app-about>
 <app-clients></app-clients>
-<!-- <app-pricing></app-pricing> -->
-<app-footer></app-footer>
+<app-pricing></app-pricing>
+<app-footer></app-footer> -->
+
+<div class="min-h-screen bg-background">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
+                        <lucide-icon [img]="MessageCircleIcon" class="w-5 h-5 text-primary-foreground"></lucide-icon>
+                    </div>
+                    <span class="text-xl font-bold text-foreground">Blabster</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a (click)="scrollToSection('features')"
+                        class="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                        Features
+                    </a>
+                    <a (click)="scrollToSection('random-chat')"
+                        class="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                        Random Chat
+                    </a>
+                    <a (click)="scrollToSection('pricing')"
+                        class="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                        Pricing
+                    </a>
+                    <app-theme-toggle></app-theme-toggle>
+                    <button class="btn btn-ghost" (click)="navigateToChat()">Sign In</button>
+                    <button class="btn btn-primary" (click)="navigateToChat()">Get Started</button>
+                </div>
+                <div class="flex items-center gap-2 md:hidden">
+                    <button class="btn btn-sm" (click)="navigateToChat()">Start</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-4xl mx-auto">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-8 animate-fade-in">
+                    <lucide-icon [img]="ShuffleIcon" class="w-4 h-4"></lucide-icon>
+                    <span>Try Random Chat - Meet new people instantly!</span>
+                </div>
+                <h1
+                    class="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight animate-fade-in">
+                    Chat, Connect, and
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
+                        Discover
+                    </span>
+                    New Friends
+                </h1>
+                <p class="text-lg sm:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto animate-fade-in">
+                    Experience the thrill of random connections with Blabster. Meet people from around the world, make
+                    lasting friendships, and enjoy seamless conversations.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in">
+                    <button class="btn btn-primary btn-lg w-full sm:w-auto gap-2 text-base" (click)="navigateToChat()">
+                        Start Random Chat
+                        <lucide-icon [img]="ShuffleIcon" class="w-4 h-4"></lucide-icon>
+                    </button>
+                    <button class="btn btn-lg btn-outline w-full sm:w-auto gap-2 text-base" (click)="navigateToChat()">
+                        <lucide-icon [img]="MessageCircleIcon" class="w-4 h-4"></lucide-icon>
+                        Regular Chat
+                    </button>
+                </div>
+            </div>
+
+            <!-- chat Preview  -->
+            <div class="mt-20 relative animate-fade-in">
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10 pointer-events-none">
+                </div>
+                <div
+                    class="relative mx-auto max-w-5xl rounded-2xl overflow-hidden shadow-2xl border border-border bg-card">
+                    <div class="aspect-[16/10] bg-gradient-to-br from-sidebar to-background p-4 sm:p-8">
+                        <div class="h-full flex rounded-xl overflow-hidden border border-border shadow-lg">
+                            <div class="hidden sm:block w-1/3 bg-sidebar border-r border-border p-4">
+                                <div class="h-10 w-3/4 bg-muted rounded-lg mb-4"></div>
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-3 p-2 rounded-lg bg-accent/50"
+                                        *ngFor="let i of [1,2,3,4]">
+                                        <div class="w-10 h-10 rounded-full bg-primary/20"></div>
+                                        <div class="flex-1">
+                                            <div class="h-3 w-20 bg-muted rounded mb-2"></div>
+                                            <div class="h-2 w-32 bg-muted/50 rounded"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex-1 bg-background flex flex-col">
+                                <div class="p-4 border-b border-border flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-primary/20"></div>
+                                    <div>
+                                        <div class="h-3 w-24 bg-muted rounded mb-2"></div>
+                                        <div class="h-2 w-16 bg-accent rounded"></div>
+                                    </div>
+                                </div>
+                                <div class="flex-1 p-4 space-y-4">
+                                    <div class="flex justify-start">
+                                        <div class="bg-muted rounded-2xl rounded-tl-md px-4 py-2 max-w-[70%]">
+                                            <div class="h-3 w-40 bg-foreground/10 rounded"></div>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-end">
+                                        <div class="bg-primary rounded-2xl rounded-tr-md px-4 py-2 max-w-[70%]">
+                                            <div class="h-3 w-32 bg-primary-foreground/20 rounded"></div>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-start">
+                                        <div class="bg-muted rounded-2xl rounded-tl-md px-4 py-2 max-w-[70%]">
+                                            <div class="h-3 w-48 bg-foreground/10 rounded"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 border-y border-border bg-muted/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div *ngFor="let stat of stats" class="text-center">
+                    <div class="text-3xl sm:text-4xl font-bold text-primary mb-2">{{ stat.value }}</div>
+                    <div class="text-sm text-muted-foreground">{{ stat.label }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Random Chat Feature Section -->
+    <section id="random-chat" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+                        <lucide-icon [img]="ShuffleIcon" class="w-4 h-4"></lucide-icon>
+                        Featured
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                        Meet Random People Instantly
+                    </h2>
+                    <p class="text-lg text-muted-foreground mb-8">
+                        Our unique random chat feature connects you with people from around the world in seconds. Break
+                        the ice, make new friends, and discover amazing conversations you never expected.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div *ngFor="let feature of ['Instant matching with users worldwide', 'Safe and moderated environment', 'Skip or connect - youre in control', 'Interest-based matching available']"
+                            class="flex items-center gap-3">
+                            <lucide-icon [img]="CheckCircle2Icon"
+                                class="w-5 h-5 text-primary flex-shrink-0"></lucide-icon>
+                            <span class="text-foreground">{{ feature }}</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-lg gap-2" (click)="navigateToChat()">
+                        Try Random Chat
+                        <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4"></lucide-icon>
+                    </button>
+                </div>
+                <div class="relative">
+                    <div
+                        class="aspect-square max-w-md mx-auto bg-gradient-to-br from-primary/20 to-primary/5 rounded-3xl p-8 flex items-center justify-center">
+                        <div class="relative">
+                            <div
+                                class="w-32 h-32 rounded-full bg-primary/20 flex items-center justify-center animate-pulse">
+                                <lucide-icon [img]="ShuffleIcon" class="w-16 h-16 text-primary"></lucide-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+                    Everything you need to stay connected
+                </h2>
+                <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    Powerful features designed to make your conversations more productive and enjoyable.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div *ngFor="let feature of features"
+                    class="card group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-border bg-card p-6">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                        <lucide-icon [img]="feature.icon" class="w-6 h-6 text-primary"></lucide-icon>
+                    </div>
+                    <h3 class="text-lg font-semibold text-foreground mb-2">
+                        {{ feature.title }}
+                    </h3>
+                    <p class="text-muted-foreground text-sm">
+                        {{ feature.description }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+                    Loved by millions worldwide
+                </h2>
+                <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    See what our community has to say about Blabster.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div *ngFor="let testimonial of testimonials" class="card bg-card border-border p-6">
+                    <div class="flex items-center gap-1 mb-4">
+                        <lucide-icon *ngFor="let star of [1,2,3,4,5]" [img]="StarIcon"
+                            class="w-4 h-4 fill-primary text-primary"></lucide-icon>
+                    </div>
+                    <p class="text-foreground mb-6">"{{ testimonial.content }}"</p>
+                    <div class="flex items-center gap-3">
+                        <img [src]="testimonial.avatar" [alt]="testimonial.name" class="w-10 h-10 rounded-full">
+                        <div>
+                            <div class="font-medium text-foreground">{{ testimonial.name }}</div>
+                            <div class="text-sm text-muted-foreground">{{ testimonial.role }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+                    Simple, transparent pricing
+                </h2>
+                <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    Choose the plan that works best for you. All plans include access to random chat.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div *ngFor="let plan of pricingPlans" class="card relative bg-card border-border p-6"
+                    [class.ring-2]="plan.popular" [class.ring-primary]="plan.popular" [class.shadow-lg]="plan.popular"
+                    [class.scale-105]="plan.popular">
+                    <div *ngIf="plan.popular"
+                        class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-primary-foreground text-xs font-medium rounded-full">
+                        Most Popular
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-2">{{ plan.name }}</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-foreground">{{ plan.price }}</span>
+                        <span class="text-muted-foreground">{{ plan.period }}</span>
+                    </div>
+                    <ul class="space-y-3 mb-6">
+                        <li *ngFor="let feature of plan.features"
+                            class="flex items-center gap-2 text-sm text-foreground">
+                            <lucide-icon [img]="CheckCircle2Icon"
+                                class="w-4 h-4 text-primary flex-shrink-0"></lucide-icon>
+                            {{ feature }}
+                        </li>
+                    </ul>
+                    <button class="btn w-full" [class.btn-primary]="plan.popular" [class.btn-outline]="!plan.popular"
+                        (click)="navigateToChat()">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                Ready to start connecting?
+            </h2>
+            <p class="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto">
+                Join millions of users who have discovered meaningful connections through Blabster. Start your journey
+                today.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button class="btn btn-primary btn-lg gap-2 text-base" (click)="navigateToChat()">
+                    Start Random Chat
+                    <lucide-icon [img]="ShuffleIcon" class="w-4 h-4"></lucide-icon>
+                </button>
+                <button class="btn btn-lg btn-outline gap-2 text-base" (click)="navigateToChat()">
+                    Create Account
+                    <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4"></lucide-icon>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-border bg-muted/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div
+                            class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
+                            <lucide-icon [img]="MessageCircleIcon"
+                                class="w-4 h-4 text-primary-foreground"></lucide-icon>
+                        </div>
+                        <span class="font-semibold text-foreground">Blabster</span>
+                    </div>
+                    <p class="text-sm text-muted-foreground mb-4">
+                        Connect with the world, one conversation at a time.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-foreground mb-4">Product</h4>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li><a (click)="scrollToSection('features')"
+                                class="hover:text-foreground transition-colors cursor-pointer">Features</a></li>
+                        <li><a (click)="scrollToSection('random-chat')"
+                                class="hover:text-foreground transition-colors cursor-pointer">Random Chat</a></li>
+                        <li><a (click)="scrollToSection('pricing')"
+                                class="hover:text-foreground transition-colors cursor-pointer">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-foreground mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li><a href="#" class="hover:text-foreground transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-foreground mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li><a href="#" class="hover:text-foreground transition-colors">Privacy</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">Terms</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">Safety</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-border">
+                <p class="text-sm text-muted-foreground">
+                    © 2025 Blabster. All rights reserved.
+                </p>
+                <p class="text-sm text-muted-foreground flex items-center gap-1">
+                    Made with <lucide-icon [img]="HeartIcon"
+                        class="w-4 h-4 text-destructive fill-destructive"></lucide-icon> by
+                    <span class="font-medium text-foreground">BanamCode</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+</div>

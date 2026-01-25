@@ -12,7 +12,7 @@ export class ChatHubService {
 
   public randomChatSubject: randomChatSubject = new randomChatSubject();
 
-  private hubLink: string = environment.hubUrl;
+  private hubLink: string = environment.hubLiveUrl;
 
   constructor(
   ) {
@@ -61,7 +61,7 @@ export class ChatHubService {
       this.randomChatSubject.setisPartnerAvaliable(false);
     });
     this.hubConnection.on("PartnerTyping", (isTyping: boolean) => {
-      console.log("hub typing ststua",isTyping)
+      console.log("hub typing ststua", isTyping)
       this.randomChatSubject.setPartnerTypingStatus(isTyping);
     });
     // this.getpartnerTypingStatus();

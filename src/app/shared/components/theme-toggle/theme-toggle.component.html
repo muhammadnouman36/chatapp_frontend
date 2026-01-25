@@ -1,0 +1,41 @@
+<div class="relative">
+      <button
+        (click)="toggleDropdown()"
+        class="p-2 rounded-lg hover:bg-muted transition-colors relative"
+        [attr.aria-label]="'Toggle theme'"
+        type="button">
+        
+        <!-- Sun icon for light mode -->
+        <lucide-icon 
+          *ngIf="themeService.getResolvedTheme() === 'light'"
+          [img]="SunIcon" 
+          class="w-5 h-5 text-foreground">
+        </lucide-icon>
+        
+        <!-- Moon icon for dark mode -->
+        <lucide-icon 
+          *ngIf="themeService.getResolvedTheme() === 'dark'"
+          [img]="MoonIcon" 
+          class="w-5 h-5 text-foreground">
+        </lucide-icon>
+      </button>
+      <!-- Dropdown Menu -->
+      <div 
+        *ngIf="isDropdownOpen"
+        class="absolute right-0 mt-2 w-36 bg-card border border-border rounded-lg shadow-lg overflow-hidden z-50"
+        (clickOutside)="closeDropdown()">
+        
+        <button
+          *ngFor="let option of themeOptions"
+          (click)="selectTheme(option.value)"
+          class="w-full flex items-center gap-3 px-4 py-2 text-sm hover:bg-muted transition-colors"
+          [class.bg-muted]="themeService.theme() === option.value">
+          
+          <lucide-icon [img]="option.icon" class="w-4 h-4"></lucide-icon>
+          <span class="flex-1 text-left">{{ option.label }}</span>
+          
+          <!-- Checkmark for selected theme -->
+          <span *ngIf="themeService.theme() === option.value" class="text-primary">✓</span>
+        </button>
+      </div>
+    </div>

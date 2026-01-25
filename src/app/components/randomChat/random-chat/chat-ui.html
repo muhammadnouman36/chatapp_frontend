@@ -1,0 +1,256 @@
+<div class="h-screen flex overflow-hidden">
+  <!-- Sidebar - hidden on mobile when conversation is active -->
+  <div 
+    class="w-full md:w-80 lg:w-96 flex-shrink-0"
+    [class.hidden]="activeConversation"
+    [class.md:block]="activeConversation"
+    [class.block]="!activeConversation">
+    
+    <div class="h-full flex flex-col bg-chat-sidebar border-r border-border">
+      <!-- Header -->
+      <div class="p-4 border-b border-border">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-full overflow-hidden bg-primary">
+              <img 
+                src="https://api.dicebear.com/7.x/avataaars/svg?seed=me" 
+                alt="Me"
+                class="w-full h-full object-cover">
+            </div>
+            <div>
+              <h2 class="font-semibold text-foreground">Messages</h2>
+              <p class="text-xs text-muted-foreground">{{ conversations.length }} conversations</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1">
+            <app-theme-toggle></app-theme-toggle>
+            <button class="p-2 rounded-lg hover:bg-chat-hover transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground">
+                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+              </svg>
+            </button>
+            <button class="p-2 rounded-lg hover:bg-chat-hover transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search -->
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            type="text"
+            placeholder="Search conversations..."
+            [(ngModel)]="searchQuery"
+            class="w-full pl-10 pr-4 py-2 bg-secondary border-0 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary">
+        </div>
+      </div>
+
+      <!-- Conversations List -->
+      <div class="flex-1 overflow-y-auto scrollbar-thin p-2">
+        <div 
+          *ngFor="let conversation of filteredConversations"
+          (click)="selectConversation(conversation.id)"
+          class="flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-all hover:bg-chat-hover"
+          [class.bg-chat-active]="activeConversation === conversation.id">
+          
+          <div class="relative flex-shrink-0">
+            <div class="h-12 w-12 rounded-full overflow-hidden">
+              <img 
+                [src]="conversation.avatar" 
+                [alt]="conversation.name"
+                class="w-full h-full object-cover">
+            </div>
+            <div 
+              *ngIf="conversation.isOnline"
+              class="absolute bottom-0 right-0 h-3 w-3 bg-online-indicator rounded-full border-2 border-chat-sidebar">
+            </div>
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="font-semibold text-foreground truncate">{{ conversation.name }}</h3>
+              <span class="text-xs text-muted-foreground flex-shrink-0 ml-2">{{ conversation.time }}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <p class="text-sm text-muted-foreground truncate">{{ conversation.lastMessage }}</p>
+              <span 
+                *ngIf="conversation.unreadCount"
+                class="flex-shrink-0 ml-2 bg-primary text-primary-foreground text-xs font-semibold rounded-full h-5 w-5 flex items-center justify-center">
+                {{ conversation.unreadCount }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Area -->
+  <div 
+    class="flex-1"
+    [class.block]="activeConversation"
+    [class.hidden]="!activeConversation"
+    [class.md:block]="!activeConversation">
+    
+    <!-- Empty State -->
+    <div *ngIf="!activeContact" class="h-full flex items-center justify-center bg-background">
+      <div class="text-center p-8">
+        <div class="mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-muted-foreground">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-foreground mb-2">Select a conversation</h3>
+        <p class="text-muted-foreground">Choose a conversation from the sidebar to start messaging</p>
+      </div>
+    </div>
+
+    <!-- Active Chat -->
+    <div *ngIf="activeContact" class="h-full flex flex-col bg-background">
+      <!-- Chat Header -->
+      <div class="flex items-center justify-between p-4 border-b border-border bg-card">
+        <div class="flex items-center gap-3">
+          <button 
+            (click)="handleBack()"
+            class="md:hidden p-2 rounded-lg hover:bg-chat-hover transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+          </button>
+          
+          <div class="relative">
+            <div class="h-10 w-10 rounded-full overflow-hidden">
+              <img 
+                [src]="activeContact.avatar" 
+                [alt]="activeContact.name"
+                class="w-full h-full object-cover">
+            </div>
+            <div 
+              *ngIf="activeContact.isOnline"
+              class="absolute bottom-0 right-0 h-3 w-3 bg-online-indicator rounded-full border-2 border-card">
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-semibold text-foreground">{{ activeContact.name }}</h3>
+            <p class="text-xs text-muted-foreground">
+              {{ activeContact.isOnline ? 'Online' : 'Offline' }}
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button class="p-2 rounded-lg hover:bg-chat-hover transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </button>
+          <button class="p-2 rounded-lg hover:bg-chat-hover transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground">
+              <circle cx="12" cy="12" r="1"/>
+              <circle cx="12" cy="5" r="1"/>
+              <circle cx="12" cy="19" r="1"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages Area -->
+      <div class="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-3">
+        <div 
+          *ngFor="let message of currentMessages"
+          class="flex message-animation"
+          [class.justify-end]="message.isSent"
+          [class.justify-start]="!message.isSent">
+          
+          <div 
+            class="max-w-[75%]"
+            [class.chat-bubble-sent]="message.isSent"
+            [class.chat-bubble-received]="!message.isSent">
+            
+            <p class="text-[15px] leading-relaxed whitespace-pre-wrap break-words">
+              {{ message.content }}
+            </p>
+            
+            <div 
+              class="flex items-center gap-1 mt-1"
+              [class.justify-end]="message.isSent"
+              [class.justify-start]="!message.isSent">
+              
+              <span 
+                class="text-[11px]"
+                [class.text-primary-foreground]="message.isSent"
+                [class.opacity-70]="message.isSent"
+                [class.text-muted-foreground]="!message.isSent">
+                {{ message.time }}
+              </span>
+              
+              <span *ngIf="message.isSent" class="text-primary-foreground opacity-70">
+                <svg *ngIf="message.isRead" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 6 7 17l-5-5"/>
+                  <path d="m22 10-7.5 7.5L13 16"/>
+                </svg>
+                <svg *ngIf="!message.isRead && message.isDelivered" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-60">
+                  <path d="M18 6 7 17l-5-5"/>
+                  <path d="m22 10-7.5 7.5L13 16"/>
+                </svg>
+                <svg *ngIf="!message.isRead && !message.isDelivered" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-60">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div *ngIf="isTyping" class="flex justify-start">
+          <div class="chat-bubble-received flex items-center gap-1">
+            <div class="h-2 w-2 bg-typing-indicator rounded-full typing-animation"></div>
+            <div class="h-2 w-2 bg-typing-indicator rounded-full typing-animation"></div>
+            <div class="h-2 w-2 bg-typing-indicator rounded-full typing-animation"></div>
+          </div>
+        </div>
+
+        <div #messagesEnd></div>
+      </div>
+
+      <!-- Message Input -->
+      <div class="p-4 border-t border-border bg-card">
+        <div class="flex items-end gap-2">
+          <button class="p-2 rounded-lg hover:bg-chat-hover transition-colors flex-shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground">
+              <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+            </svg>
+          </button>
+
+          <div class="flex-1 relative">
+            <textarea
+              [(ngModel)]="messageInput"
+              (keypress)="handleKeyPress($event)"
+              placeholder="Type a message..."
+              rows="1"
+              class="w-full px-4 py-2 bg-secondary border-0 rounded-lg resize-none focus:outline-none focus:ring-1 focus:ring-primary max-h-32 scrollbar-thin"
+              style="min-height: 40px;"></textarea>
+          </div>
+
+          <button 
+            (click)="sendMessage()"
+            [disabled]="!messageInput.trim()"
+            class="p-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m22 2-7 20-4-9-9-4Z"/>
+              <path d="M22 2 11 13"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
