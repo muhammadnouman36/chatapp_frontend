@@ -1,71 +1,115 @@
 <ng-template #userNameModal>
-    <div class="modal-content p-4 rounded-4 shadow-lg">
-        <div class="d-flex justify-content-between align-items-center w-100">
-            <h5 class="modal-title fw-semibold text-primary-emphasis m-0">Choose a Username</h5>
-            @if(totalUserCounts){
-            <div class="text-end small text-secondary-emphasis">
-                <div>👥 Total: {{ totalUserCounts.totalConnectedUsers }}</div>
-                <div>🕐 Waiting: {{ totalUserCounts.waitingUsersCount }}</div>
-                <div>🔗 Paired: {{totalUserCounts.pairedUsersCount }}</div>
-            </div>
-            }
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+
+    <div
+      class="w-[92%] max-w-sm rounded-3xl bg-card p-5 shadow-2xl border border-border">
+
+      <!-- Header -->
+      <div class="flex items-center justify-between mb-4">
+        <h5 class="text-base font-semibold text-foreground">
+          Choose Username
+        </h5>
+
+        @if (totalUserCounts) {
+          <div class="text-[11px] text-muted-foreground text-right leading-tight">
+            <div>Total: {{ totalUserCounts.totalConnectedUsers }}</div>
+            <div>Waiting: {{ totalUserCounts.waitingUsersCount }}</div>
+            <div>Paired: {{ totalUserCounts.pairedUsersCount }}</div>
+          </div>
+        }
+      </div>
+
+      <!-- Input -->
+      <form
+        #usernameForm="ngForm"
+        (ngSubmit)="submitUserName()"
+        novalidate
+        class="space-y-4"
+      >
+        <div>
+          <input
+            type="text"
+            name="username"
+            required
+            minlength="3"
+            [(ngModel)]="userName"
+            (input)="onUsernameTyping()"
+            placeholder="Enter username"
+            class="w-full rounded-2xl border border-border bg-secondary px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-1 focus:ring-primary"
+          />
+
+          @if (usernameForm.submitted && usernameForm.controls['username'].invalid) {
+            <p class="mt-2 text-xs text-destructive">
+              Minimum 3 characters required
+            </p>
+          }
+
+          @if (isUserNameExsists) {
+            <p class="mt-2 text-xs text-destructive">
+              Username already exists
+            </p>
+          }
         </div>
 
-        <div class="modal-body pt-2">
-            <form #usernameForm="ngForm" (ngSubmit)="submitUserName()" novalidate>
-                <div class="mb-4">
-                    <label for="username" class="form-label fw-medium">Username</label>
-                    <input type="text" id="username" name="username" required minlength="3" [(ngModel)]="userName"
-                        class="form-control form-control-lg rounded-3 shadow-sm field"
-                        placeholder="Enter a unique username" (input)="onUsernameTyping()" />
-                    @if (usernameForm.submitted && usernameForm.controls['username'].invalid) {
-                    <div class="text-danger mt-2 small">
-                        ⚠️ Username is required (min 3 characters).
-                    </div>
-                    }
-                    @if(isUserNameExsists){
-                    UserName Already Exsists
-                    }
-                </div>
-
-                <div class="modal-footer border-0 pt-0 d-flex justify-content-end">
-                    <app-button (click)="submitUserName()" [buttonDetails]="submitButton"></app-button>
-                </div>
-            </form>
-        </div>
+        <!-- Button -->
+        <button
+          type="submit"
+          class="w-full rounded-2xl bg-primary py-3 text-sm font-semibold text-primary-foreground transition active:scale-95"
+        >
+          Continue
+        </button>
+      </form>
     </div>
+
+  </div>
 </ng-template>
-
-
 <ng-template #noPartnerModal>
-    <div class="modal-content p-4 rounded-4 shadow-lg text-center">
-        <h5 class="modal-title fw-semibold text-warning-emphasis mb-3">Waiting for a Partner...</h5>
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
 
-        <p class="text-secondary-emphasis mb-4">
-            ⏳ Currently no partner available. Waiting for someone to connect...
-        </p>
+    <div
+      class="w-[90%] max-w-xs rounded-3xl bg-card p-6 text-center shadow-2xl border border-border">
 
-        <div class="d-flex justify-content-center align-items-center flex-column">
-            <div class="display-6 fw-bold text-primary">{{ formattedWaitingTime }}</div>
-            <small class="text-muted">Time elapsed</small>
+      <h5 class="text-base font-semibold text-warning mb-1">
+        Waiting for Partner
+      </h5>
+
+      <p class="text-xs text-muted-foreground mb-5">
+        No user available right now
+      </p>
+
+      <!-- Timer -->
+      <div class="flex flex-col items-center mb-6">
+        <div class="text-4xl font-bold text-primary tracking-wider">
+          {{ formattedWaitingTime }}
         </div>
+        <span class="text-[11px] text-muted-foreground mt-1">
+          elapsed
+        </span>
+      </div>
 
-        <div class="modal-footer border-0 mt-4 justify-content-center">
-            <button class="btn btn-outline-danger rounded-pill px-4" (click)="cancelWaiting()">
-                Cancel
-            </button>
-        </div>
+      <!-- Cancel -->
+      <button
+        (click)="cancelWaiting()"
+        class="w-full rounded-2xl border border-destructive py-2 text-sm font-medium text-destructive transition hover:bg-destructive hover:text-destructive-foreground active:scale-95"
+      >
+        Cancel
+      </button>
+
     </div>
+
+  </div>
 </ng-template>
+
+
+
 
 
 
 <div class="mainContainer d-flex">
     <div class="iconsBar">
-        <app-side-navigation />
+        <!-- <app-side-navigation /> -->
     </div>
     <div class="chatsPreview">
         <app-chat></app-chat>
     </div>
 </div>
-

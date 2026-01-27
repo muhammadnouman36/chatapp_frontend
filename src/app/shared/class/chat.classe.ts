@@ -13,7 +13,7 @@ export class randomChatSubject {
 
 
 
-    public setRandomMessage(message: string) {
+    public setRandomMessage(message: any) {
         this.randomMessage.next(message);
     }
 

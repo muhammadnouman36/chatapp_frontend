@@ -38,10 +38,10 @@ interface Message {
 @Component({
   selector: 'app-random-chat',
   imports: [
-    SideNavigationComponent,
+    // SideNavigationComponent,
     ChatComponent,
     FormsModule,
-    ButtonComponent
+    // ButtonComponent
     // CommonModule, FormsModule,ThemeToggleComponent
   ],
   templateUrl: './random-chat.component.html',

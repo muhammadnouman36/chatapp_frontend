@@ -9,13 +9,16 @@ import { message } from '../../../shared/interface/chat.interface';
 import { UserService } from '../../../shared/services/user/user.service';
 import { UserRole } from '../../../shared/enums/user';
 import { randomChatSubject } from '../../../shared/class/chat.classe';
+import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/theme-toggle.component';
+import { Router } from '@angular/router';
 
 
 @Component({
   selector: 'app-chat',
   imports: [
     FormsModule,
-    CommonModule
+    CommonModule,
+    ThemeToggleComponent
   ],
   templateUrl: './chat.component.html',
   styleUrl: './chat.component.scss'
@@ -24,7 +27,7 @@ export class ChatComponent implements OnInit, OnDestroy {
 
   userId: number = 0;
   message: string = '';
-  messages: message[] = [];
+  messages: any[] = [];
   timestamp = new Date().toISOString();
   isPartnerTyping: boolean = false;
   userRole: string = UserRole.DEFAULT;
@@ -55,7 +58,11 @@ export class ChatComponent implements OnInit, OnDestroy {
   private readonly _userService: UserService = inject(UserService);
 
 
-  constructor() {
+  constructor(private router: Router) { }
+
+
+  navigateTo(path: string): void {
+    this.router.navigate([path]);
   }
 
 
@@ -64,8 +71,8 @@ export class ChatComponent implements OnInit, OnDestroy {
       this.userRole = role;
     });
     this._chatHub.randomChatSubject.getPartnerTypingStatus().subscribe((status: boolean) => {
-      console.log("typing Status",this.isPartnerTyping);
       this.isPartnerTyping = status;
+      this.scrollToBottom();
     })
 
     // window.addEventListener('resize', () => {
@@ -99,7 +106,8 @@ export class ChatComponent implements OnInit, OnDestroy {
 
 
   sendMessage(): void {
-    if (this.message) {
+    debugger
+    if ((this.message && this.message.trim() != "") || this.selectedImageBase64 != null) {
       if (this.userRole == UserRole.DEFAULT) {
         this.sendRandomMessage();
       } else {
@@ -122,17 +130,56 @@ export class ChatComponent implements OnInit, OnDestroy {
     return this._auth.generateFallbackImage(name);
   }
 
+  showUploadDropdown = false;
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
+  toggleDropdown() {
+    this.showUploadDropdown = !this.showUploadDropdown;
+  }
+
+  selectFromGallery() {
+    this.fileInput.nativeElement.click();
+    this.showUploadDropdown = false;
+  }
+
+  selectedImageBase64: string | null = null;
+
+  onImageSelect(event: any) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      this.selectedImageBase64 = reader.result as string;
+    };
+    reader.readAsDataURL(file);
+    // setTimeout(()=>{
+    //   this.sendMessage();
+    // },500);
+  }
+
+  clearImage() {
+    this.selectedImageBase64 = null;
+    if (this.fileInput) {
+      this.fileInput.nativeElement.value = '';
+    }
+  }
+
+
 
 
   sendRandomMessage() {
-    this._chatHub.sendMessage(this.message);
-    const msg: message = {
+    this._chatHub.sendMessage(this.message ?? null, this.selectedImageBase64);
+    const msg: any = {
       userId: 0,
       message: this.message,
-      timestamp: this.timestamp
+      timestamp: this.timestamp,
+      messageType: this.selectedImageBase64 != null ? 'image' : 'text',
+      imageBase64: this.selectedImageBase64
     }
     this.messages.push(msg);
     this.message = '';
+    this.selectedImageBase64 = null;
     this.scrollToBottom();
   }
 
@@ -153,10 +200,13 @@ export class ChatComponent implements OnInit, OnDestroy {
 
     this._chatHub.randomChatSubject.getRandomMessage().subscribe((message) => {
       if (message != null) {
-        const msg: message = {
+        const msg: any = {
           userId: 1,
-          message: message,
-          timestamp: this.timestamp
+          message: message.message,
+          timestamp: message.timestamp,
+          messageType: message.messageType,
+          imageBase64: message.imageBase64
+          // isSeen : true
         }
         this.messages.push(msg);
         this.playMessageSound();
@@ -197,6 +247,7 @@ export class ChatComponent implements OnInit, OnDestroy {
 
   skipPartner() {
     this._chatHub.skipPartner();
+    this.onRandomDestroy();
   }
 
   private playMessageSound(): void {

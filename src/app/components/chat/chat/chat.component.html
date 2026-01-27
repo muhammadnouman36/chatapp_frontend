@@ -84,145 +84,175 @@
 </div>
 </div> -->
 <!-- *ngIf="activeContact" -->
- <!-- (click)="handleBack()" -->
-<div 
- class="h-full flex flex-col bg-background">
-      <!-- Chat Header -->
-      <div class="flex items-center justify-between p-4 border-b border-border bg-card">
-        <div class="flex items-center gap-3">
-          <button 
-            
-            class="md:hidden p-2 rounded-lg hover:bg-chat-hover transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m15 18-6-6 6-6"/>
-            </svg>
-          </button>
-          
-          <div class="relative">
-            <div class="h-10 w-10 rounded-full overflow-hidden">
-              <img 
-                [src]="getImage(userDetails.profileBase64, userDetails.firstName)" 
-                [alt]="userDetails.firstName"
-                class="w-full h-full object-cover">
-            </div>
-            <!-- <div 
-              *ngIf="activeContact.isOnline"
-              class="absolute bottom-0 right-0 h-3 w-3 bg-online-indicator rounded-full border-2 border-card">
-            </div> -->
-          </div>
+<!-- (click)="handleBack()" -->
+<div class="h-screen flex flex-col bg-background">
 
-          <div>
-            <!-- <h3 class="font-semibold text-foreground">{{ activeContact.name }}</h3> -->
-            <h3 class="font-semibold text-foreground">Anonymous</h3>
-            <!-- <p class="text-xs text-muted-foreground">
-              {{ activeContact.isOnline ? 'Online' : 'Offline' }}
-            </p> -->
-          </div>
+  <!-- Chat Header -->
+  <div class="flex items-center justify-between p-4 border-b border-border bg-card">
+    <div class="flex items-center gap-3">
+      <button class="md:hidden p-2 rounded-lg hover:bg-chat-hover transition-colors" (click)="navigateTo('')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+
+      <div class="relative">
+        <div class="h-10 w-10 rounded-full overflow-hidden">
+          <img [src]="getImage(userDetails.profileBase64, userDetails.firstName)" [alt]="userDetails.firstName"
+            class="w-full h-full object-cover">
         </div>
-
-        <div class="flex items-center gap-1">
-          <button class="p-2 rounded-lg hover:bg-chat-hover transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-          </button>
-          <button class="p-2 rounded-lg hover:bg-chat-hover transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground">
-              <circle cx="12" cy="12" r="1"/>
-              <circle cx="12" cy="5" r="1"/>
-              <circle cx="12" cy="19" r="1"/>
-            </svg>
-          </button>
+        <!-- *ngIf="activeContact.isOnline" -->
+        <div class="absolute bottom-0 right-0 h-3 w-3 bg-online-indicator rounded-full border-2 border-card bg-[green]">
         </div>
       </div>
 
-      <!-- Messages Area -->
-      <div class="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-3">
-        <div 
-          *ngFor="let message of messages"
-          class="flex message-animation"
-          [class.justify-end]="message?.userId == userId || 0"
+      <div>
+        <!-- <h3 class="font-semibold text-foreground">{{ activeContact.name }}</h3> -->
+        <h3 class="font-semibold text-foreground">Anonymous</h3>
+        <!-- <p class="text-xs text-muted-foreground">
+              {{ activeContact.isOnline ? 'Online' : 'Offline' }}
+            </p> -->
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1">
+      <app-theme-toggle></app-theme-toggle>
+      <!-- <button class="p-2 rounded-lg hover:bg-chat-hover transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          class="text-muted-foreground">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+      </button> -->
+      <!-- <button class="p-2 rounded-lg hover:bg-chat-hover transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          class="text-muted-foreground">
+          <circle cx="12" cy="12" r="1" />
+          <circle cx="12" cy="5" r="1" />
+          <circle cx="12" cy="19" r="1" />
+        </svg>
+      </button> -->
+      <button class="btn btn-primary" (click)="skipPartner()">Skip</button>
+    </div>
+  </div>
+
+  <!-- Messages Area -->
+  <div class="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-3" #chatContainer>
+
+    <div *ngFor="let message of messages" class="flex message-animation"
+      [class.justify-end]="message?.userId == userId || 0" [class.justify-start]="message?.userId != userId">
+
+      <div class="max-w-[75%]" [class.chat-bubble-sent]="message?.userId == userId || 0"
+        [class.chat-bubble-received]="message?.userId != userId">
+        <!-- whitespace-pre-wrap -->
+        @if(message.messageType == "text"){
+        <p class="text-[15px] leading-relaxed  break-words">
+          {{ message?.message }}
+        </p>
+        }@else if (message.messageType == "image"){
+        <img [src]="message.imageBase64" class="max-w-xs rounded-lg" />
+        }
+
+        <div class="flex items-center gap-1 mt-1" [class.justify-end]="message?.userId == userId || 0"
           [class.justify-start]="message?.userId != userId">
-          
-          <div 
-            class="max-w-[75%]"
-            [class.chat-bubble-sent]="message?.userId == userId || 0"
-            [class.chat-bubble-received]="message?.userId != userId">
-            
-            <p class="text-[15px] leading-relaxed whitespace-pre-wrap break-words">
-               {{ message?.message }}
-            </p>
-            
-            <div 
-              class="flex items-center gap-1 mt-1"
-              [class.justify-end]="message?.userId == userId || 0"
-              [class.justify-start]="message?.userId != userId">
-              
-              <!-- <span 
-                class="text-[11px]"
-                [class.text-primary-foreground]="message.isSent"
-                [class.opacity-70]="message.isSent"
-                [class.text-muted-foreground]="!message.isSent">
-                {{ message.time }}
-              </span>
-               -->
-              <!-- <span *ngIf="message.isSent" class="text-primary-foreground opacity-70">
-                <svg *ngIf="message.isRead" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 6 7 17l-5-5"/>
-                  <path d="m22 10-7.5 7.5L13 16"/>
-                </svg>
-                <svg *ngIf="!message.isRead && message.isDelivered" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-60">
+
+          <span class="text-[11px]" [class.text-primary-foreground]="message?.userId == userId || 0"
+            [class.opacity-70]="message?.userId == userId || 0"
+            [class.text-muted-foreground]="message?.userId != userId">
+            {{ message.timestamp| date:'hh:mm a' }}
+
+          </span>
+
+          <span *ngIf="message?.userId == userId || 0" class="text-primary-foreground opacity-70">
+            <!-- <svg *ngIf="message?.isSeen || true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 7 17l-5-5" />
+              <path d="m22 10-7.5 7.5L13 16" />
+            </svg> -->
+            <!-- <svg *ngIf="!message.isRead && message.isDelivered" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-60">
                   <path d="M18 6 7 17l-5-5"/>
                   <path d="m22 10-7.5 7.5L13 16"/>
                 </svg>
                 <svg *ngIf="!message.isRead && !message.isDelivered" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-60">
                   <path d="M20 6 9 17l-5-5"/>
-                </svg>
-              </span> -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Typing Indicator -->
-        <div *ngIf="isPartnerTyping" class="flex justify-start">
-          <div class="chat-bubble-received flex items-center gap-1">
-            <div class="h-2 w-2 bg-typing-indicator rounded-full typing-animation"></div>
-            <div class="h-2 w-2 bg-typing-indicator rounded-full typing-animation"></div>
-            <div class="h-2 w-2 bg-typing-indicator rounded-full typing-animation"></div>
-          </div>
-        </div>
-
-        <div #messagesEnd></div>
-      </div>
-
-      <!-- Message Input -->
-      <div class="p-4 border-t border-border bg-card">
-        <div class="flex items-end gap-2">
-          <button class="p-2 rounded-lg hover:bg-chat-hover transition-colors flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground">
-              <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
-            </svg>
-          </button>
-
-          <div class="flex-1 relative">
-            <textarea
-             (click)="sendMessage()"
-             [(ngModel)]="message" (keyup.enter)="sendMessage()" (input)="onTyping()" (blur)="onStopTyping()"
-              placeholder="Type a message..."
-              rows="1"
-              class="w-full px-4 py-2 bg-secondary border-0 rounded-lg resize-none focus:outline-none focus:ring-1 focus:ring-primary max-h-32 scrollbar-thin"
-              style="min-height: 40px;"></textarea>
-          </div>
-
-          <button 
-            (click)="sendMessage()"
-            [disabled]="!message.trim()"
-            class="p-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m22 2-7 20-4-9-9-4Z"/>
-              <path d="M22 2 11 13"/>
-            </svg>
-          </button>
+                </svg> -->
+          </span>
         </div>
       </div>
     </div>
+
+    <!-- Typing Indicator -->
+    <div *ngIf="isPartnerTyping" class="flex justify-start">
+      <div class="typing-container">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+    </div>
+
+
+    <div #messagesEnd></div>
+  </div>
+  <!-- @if(message == '' && messages.length <= 0){ <div class="auto-suggest">
+    <div class="suggested-message" *ngFor="let suggestion of randomTexts" (click)="autoSendMessage(suggestion.txt)">
+      {{ suggestion.txt }}
+    </div>
+</div>
+} -->
+
+  <!-- Message Input -->
+  <div class="p-4 border-t border-border bg-card">
+    <!-- Image Preview -->
+    <div *ngIf="selectedImageBase64" class="mb-3">
+      <div class="relative inline-block">
+        <img [src]="selectedImageBase64" alt="Selected image" class="max-w-32 max-h-32 rounded-lg border border-border object-cover">
+        <button (click)="clearImage()" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600 transition-colors shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Input Section -->
+    <div class="flex items-end gap-2">
+      <div class="image-upload-wrapper">
+        <button class="image-upload-btn" (click)="toggleDropdown()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+          </svg>
+        </button>
+
+        <div class="upload-dropdown" *ngIf="showUploadDropdown">
+          <button class="upload-option" (click)="selectFromGallery()">
+            Select from gallery
+          </button>
+        </div>
+
+        <input type="file" accept="image/*" #fileInput class="hidden-file-input" (change)="onImageSelect($event)">
+      </div>
+
+      <div class="flex-1 relative">
+        <textarea (click)="sendMessage()" [(ngModel)]="message" (keyup.enter)="sendMessage()" (input)="onTyping()"
+          (blur)="onStopTyping()" placeholder="Type a message..." rows="1"
+          class="w-full px-4 py-2 bg-secondary border-0 rounded-lg resize-none focus:outline-none focus:ring-1 focus:ring-primary max-h-32 scrollbar-thin"
+          style="min-height: 40px;"></textarea>
+      </div>
+
+      <button (click)="sendMessage()" [disabled]="!message.trim() && !selectedImageBase64"
+        class="p-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m22 2-7 20-4-9-9-4Z" />
+          <path d="M22 2 11 13" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

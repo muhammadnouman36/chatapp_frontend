@@ -28,6 +28,9 @@
     --chat-sidebar: 210 40% 98%;
     --chat-hover: 210 40% 96.1%;
     --chat-active: 221.2 83.2% 95%;
+    --chat-bubble-received: 221 60% 96%;
+    --chat-bubble-received-foreground: 222.2 84% 4.9%;
+    --typing-indicator: 221 60% 70%;
   }
 
   .dark {
@@ -54,6 +57,9 @@
     --chat-sidebar: 217.2 32.6% 12%;
     --chat-hover: 217.2 32.6% 17.5%;
     --chat-active: 217.2 91.2% 20%;
+    --chat-bubble-received: 217.2 32.6% 20%;
+    --chat-bubble-received-foreground: 210 40% 98%;
+    --typing-indicator: 217.2 32.6% 70%;
   }
 }
 
@@ -61,6 +67,7 @@
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
@@ -68,6 +75,7 @@
 }
 
 @layer components {
+
   /* Button Styles */
   .btn {
     @apply inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50;
@@ -146,6 +154,7 @@
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

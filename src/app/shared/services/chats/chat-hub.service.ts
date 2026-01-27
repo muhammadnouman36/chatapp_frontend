@@ -12,7 +12,7 @@ export class ChatHubService {
 
   public randomChatSubject: randomChatSubject = new randomChatSubject();
 
-  private hubLink: string = environment.hubLiveUrl;
+  private hubLink: string = environment.hubUrl;
 
   constructor(
   ) {
@@ -69,8 +69,13 @@ export class ChatHubService {
 
 
 
-  public sendMessage(message: string) {
-    this.hubConnection.invoke('SendRandomMessage', message);
+  public sendMessage(message: string, imageBase64: string | null) {
+    const payload = {
+      message: message,
+      imageBase64: imageBase64
+    };
+
+    this.hubConnection.invoke('SendRandomMessage', payload);
   }
 
 
