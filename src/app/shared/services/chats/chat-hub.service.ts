@@ -12,7 +12,7 @@ export class ChatHubService {
 
   public randomChatSubject: randomChatSubject = new randomChatSubject();
 
-  private hubLink: string = environment.hubLiveUrl;
+  private hubLink: string = environment.hubUrl;
 
   constructor(
   ) {
